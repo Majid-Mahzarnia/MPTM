@@ -1,0 +1,17 @@
+# Operator-confirmed working configuration
+network:
+  ethernets:
+    ens160:
+      addresses:
+      - 192.168.176.108/24
+      match:
+        macaddress: 00:0c:29:f1:d6:46
+      nameservers:
+        addresses:
+        - 192.168.176.254
+        search: []
+      routes:
+      - to: default
+        via: 192.168.176.254
+      set-name: ens160
+  version: 2
