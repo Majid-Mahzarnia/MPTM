@@ -2,7 +2,7 @@
 
 ## Master Design & Implementation Plan
 
-نسخه سند: 1.1 | تاریخ: 2026-12-23 | وضعیت: DESIGN / NOT IMPLEMENTED
+نسخه سند: 1.2 | تاریخ: 2026-12-23 | وضعیت: DESIGN / NOT IMPLEMENTED
 
 این سند مرجع محدوده، تصمیمات معماری، اجرای مرحله‌ای، کنترل تغییر و پذیرش پروژه است. سند دستور اجرایی آماده نصب نیست. هیچ مقدار محیطی فرض نشده است. تمامی تنظیمات واقعی پس از ممیزی و تأیید مالک پروژه تعیین می‌شوند.
 
@@ -83,11 +83,10 @@ flowchart TD
 IPIPv6 بدون IPv6 عمومی تنها با بستر IPv6-over-IPv4 قابل بررسی است؛ پشتیبانی دقیق، آدرس‌دهی، MTU و مسیر برگشت باید آزمایش شوند. GRE و EoIP خانواده مستقل انتقال نیستند. همه گزینه‌ها کاندید هستند نه الزام فعال‌سازی هم‌زمان. اولویت نهایی با Benchmark از ایران و ظرفیت واقعی تعیین می‌شود. رمزنگاری وابسته به حساسیت داده و سناریو است؛ تونل خام محرمانگی و اصالت داده را تضمین نمی‌کند. محدودسازی peer در Firewall جایگزین رمزنگاری نیست. SSTP شبیه TLS است اما هیچ پروتکلی تضمین غیرقابل شناسایی بودن یا شباهت کامل به مرورگر ندارد. پورت مشترک به معنای پروتکل مشترک نیست. تداخل listener با HAProxy بررسی شود.
 
 
-### 5.1. SSH Transport — افزوده نسخه 1.1
+### 5.1. SSH-based inter-router IP tunnel — نسخه 1.2
 
-SSH به عنوان مسیر مستقل مدیریت و انتقال سرویس TCP اضافه می‌شود. در تست مقدماتی WinBox مستقیم ناپایدار بود، ولی SSH Local Port Forwarding موفق و یک نشست WinBox داخل SSH به مدت 296 ثانیه ثبت شد. این شاهد مقدماتی است، نه پذیرش تونل شبکه یا تضمین پایداری بلندمدت.
+هدف اصلی SSH در MPTM یک تونل مستقل انتقال IP بین دو MikroTik، هم‌رده سایر کاندیدهای تونل، برای routing دوطرفه TCP/UDP/ICMP، HAProxy به Backend، خروج اینترنت خارجی، failover/failback و بدون NAT خصوصی است؛ نه صرفاً مدیریت یا WinBox. تست مقدماتی SSH forwarding و نشست 296 ثانیه‌ای WinBox شاهد پایداری نسبی transport TCP است، نه اثبات IP tunneling. امکان TUN/TAP یا روش Native معادل روی هر دو RouterOS باید با شواهد بررسی شود. SSH port forwarding معمولی فقط TCP است و جایگزین L3 نیست. در صورت نبود قابلیت Native، وضعیت BLOCKED ثبت شود؛ هیچ Container، Worker یا تغییر معماری بدون تأیید مجاز نیست. در صورت اثبات قابلیت، همان معیارهای سایر تونل‌ها شامل MTU/MSS، throughput، latency، CPU/RAM، احراز هویت کلیدی و host key، reconnect، reboot، مسیر برگشت و Kill Switch اعمال شوند. مسیر endpoint فقط برای ترافیک زیرساخت مجاز pin شود. اولویت پس از benchmark تعیین شود.
 
-SSH forwarding معمولی فقط TCP است؛ انتقال IP عمومی، UDP، ICMP، routing دوطرفه و قابلیت TUN/TAP بومی RouterOS تأیید نشده‌اند. قابلیت SSH client/server، forwarding، احراز هویت کلیدی، اعتبارسنجی host key، reconnect خودکار و persistence در هر دو نسخه واقعی بررسی شود. بدون اثبات پشتیبانی Native از L3، SSH وارد مجموعه failover مسیر عمومی نمی‌شود و صرفاً مسیر مدیریت/سرویس TCP مجاز است. هیچ Container یا Worker اضافی مجاز نیست. مسیر endpoint فقط برای ترافیک زیرساخت مجاز pin شود؛ SSH نباید Kill Switch یا سیاست DNS را دور بزند. هزینه CPU، latency، throughput، TCP head-of-line blocking و رفتار قطع و بازیابی اندازه‌گیری شود. محدودسازی forwarding و دسترسی مدیریت، عدم انتشار listener عمومی غیرضروری و حفاظت کلیدها الزامی است. اولویت نهایی پس از تست تعیین می‌شود.
 
 ## 6. Tunnel Manager
 
@@ -210,7 +209,7 @@ Firewall و Blackhole پایدار پیش از امکان خروج خارجی؛ 
 | T29 | IPv6 کنترل‌نشده | بدون leak؛ تونل ترکیبی سالم |
 | T30 | WAN مشترک قطع | رفتار fail-closed و بازیابی |
 | T31 | SSH native forwarding | TCP مجاز، احراز هویت و محدودسازی دسترسی |
-| T32 | SSH L3 capability | اثبات انتقال IP/UDP/ICMP یا عدم ورود به failover عمومی |
+| T32 | SSH inter-router L3 tunnel | انتقال IP/TCP/UDP/ICMP دوطرفه، HAProxy و خروج اینترنت بدون NAT خصوصی؛ در صورت عدم پشتیبانی Native: BLOCKED |
 | T33 | SSH reconnect و reboot | بازیابی خودکار، بدون leak و در سقف منابع |
 
 ## 17. Rollback و مستندات
