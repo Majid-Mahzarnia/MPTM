@@ -1,3 +1,5 @@
+> **Historical plan and stable scope reference.** As-built evidence now supersedes the original DESIGN status. See [latest checkpoint](docs/deployment-2026-12-24.md), [T01–T33 crosswalk](docs/acceptance-t01-t33.md), [v4.1.0 release record](releases/v4.1.0/README.md). Runtime GitHub database publishing in section 10/T18 was later removed by the operator. Repository documentation and release publishing are separately authorized. Do not interpret the original plan as an instruction to reconfigure a working router or claim all tests passed.
+
 # Multi-Protocol Tunnel Manager (MPTM)
 
 ## Master Design & Implementation Plan

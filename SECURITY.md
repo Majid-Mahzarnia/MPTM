@@ -1,9 +1,9 @@
 # Security policy
 
-MPTM is currently a design project with no supported software release.
+MPTM V4.1 + Startup Gate is an operationally observed control-plane release with limited reboot acceptance, not a fully validated clean-router security product. See [acceptance](docs/acceptance-matrix.md) and [original test traceability](docs/acceptance-t01-t33.md).
 
-Report suspected vulnerabilities privately through GitHub private vulnerability reporting if enabled, or contact the repository owner privately. Do not post secrets, live addresses, credentials or exploitable production details in public issues.
+Report suspected vulnerabilities privately through GitHub private vulnerability reporting if enabled or contact the owner privately. Never post credentials, raw configuration exports, WAN/router public addresses, device identifiers, private keys, live logs or exploitable operational details in public issues.
 
-Security priorities: fail-closed routing, DNS leak prevention, trusted source validation, least privilege, secure backups, and reboot persistence. Raw tunnels do not provide confidentiality or authentication. No guarantee of undetectability is made.
+Protected data forwarding uses encrypted lanes only; plaintext transport is not a fallback. Keep independent Kill Switch, DNS controls, authenticated OSPF and Watchdog. Do not claim zero leakage or confidentiality without the corresponding verified capture/transport. No guarantee of undetectability.
 
-Do not test against systems without authorization. Public reports should contain sanitized evidence. No response-time SLA is promised.
+Use least privilege, private encrypted backups, explicit maintenance and independent recovery access; never test systems without authorization. Public evidence must be sanitized. No SLA promised.

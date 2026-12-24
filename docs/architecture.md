@@ -1,3 +1,5 @@
+> **Historical conceptual diagram.** Actual current V4.1 + Startup Gate topology is in [current-topology.md](current-topology.md). The runtime GitHub data publication shown in the old diagram was removed by operator decision. Other design intentions without evidence remain proposals.
+
 # Architecture reference
 
 Conceptual only; no real addresses or deployed state are represented.

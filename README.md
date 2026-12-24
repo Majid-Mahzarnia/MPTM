@@ -10,7 +10,7 @@
 - [Control-plane ZIP](releases/v4.1.0/MPTM-V41-ACCEPTED-CONTROL-PLANE.zip) · [SHA256](releases/v4.1.0/MPTM-V41-ACCEPTED-CONTROL-PLANE.zip.sha256)
 - [Installation and recovery](docs/operations-runbook.md) · [Configuration inventory](docs/implementation-inventory.md)
 - [Current deployment and architecture](docs/deployment-2026-12-24.md) · [Diagrams](docs/current-topology.md)
-- [Acceptance evidence](docs/acceptance-matrix.md) · [History](docs/tunnel-test-history.md) · [Changelog](docs/CHANGELOG-2026-12.md)
+- [Acceptance evidence](docs/acceptance-matrix.md) · [Original T01–T33 traceability](docs/acceptance-t01-t33.md) · [History](docs/tunnel-test-history.md) · [Changelog](docs/CHANGELOG-2026-12.md)
 - [AI continuation & setup prompt — English](docs/ai/CONTINUATION.en.md) · [پرامپت فارسی](docs/ai/CONTINUATION.fa.md)
 - [Roadmap and future proposals](docs/roadmap.md) · [Master plan (historical Persian)](MPTM-Master-Plan.md)
 
