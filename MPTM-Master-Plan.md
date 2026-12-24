@@ -1,14 +1,14 @@
 <div dir="rtl" align="right">
 
-> **Historical plan and stable scope reference.** As-built evidence now supersedes the original DESIGN status. See [latest checkpoint](docs/deployment-2026-12-24.md), [T01–T33 crosswalk](docs/acceptance-t01-t33.md), [v4.1.0 release record](releases/v4.1.0/README.md). Runtime GitHub database publishing in section 10/T18 was later removed by the operator. Repository documentation and release publishing are separately authorized. Do not interpret the original plan as an instruction to reconfigure a working router or claim all tests passed.
+> **طرح جامع به‌روزشده بر مبنای وضعیت اجرایی.** قواعد و محدوده اولیه حفظ شده‌اند. وضعیت‌های واقعی در [معماری فارسی](docs/fa/DEPLOYMENT.md)، [پذیرش و ۳۳ معیار](docs/fa/ACCEPTANCE.md) و [Release](releases/v4.1.0/README.fa.md) ثبت شده‌اند. انتشار runtime دیتابیس به GitHub با تصمیم مالک حذف شد. این سند مجوز تغییر روتر سالم نیست. [English](docs/en/MASTER-PLAN.md).
 
 # Multi-Protocol Tunnel Manager (MPTM)
 
 ## Master Design & Implementation Plan
 
-نسخه سند: 1.2 | تاریخ: 2026-12-23 | وضعیت: DESIGN / NOT IMPLEMENTED
+نسخه سند: 1.3 (As-built) | تاریخ: 2026-12-24 | وضعیت: عملیاتی در محدوده پذیرش Reboot، V4.1 + Startup Gate
 
-این سند مرجع محدوده، تصمیمات معماری، اجرای مرحله‌ای، کنترل تغییر و پذیرش پروژه است. سند دستور اجرایی آماده نصب نیست. هیچ مقدار محیطی فرض نشده است. تمامی تنظیمات واقعی پس از ممیزی و تأیید مالک پروژه تعیین می‌شوند.
+این سند مرجع محدوده، تصمیمات معماری، وضعیت اجرایی، کنترل تغییر و پذیرش پروژه است. مقادیر تأییدشده جایگزین UNKNOWN تاریخی شده‌اند؛ مقادیر خصوصی عمداً حذف و سنجش‌های انجام‌نشده صریح ثبت شده‌اند. نصب روتر خام نیازمند پیش‌نیازها و تأیید مالک است.
 
 ## 1. قواعد حاکم بر پروژه
 
@@ -57,24 +57,24 @@ flowchart TD
 
 شبکه VETH/Bridge کانتینر از WAN جداست. تونل‌های L2 به LAN یا یکدیگر Bridge نمی‌شوند. هر تونل مسیر L3 مستقل دارد. مسیر رفت و برگشت شبکه‌های خصوصی بدون NAT است. NAT فقط در مرز اینترنت و انتشار Container در صورت نیاز. Default Gateway موجود تغییر نمی‌کند؛ Policy Routing مستقل برای شبکه‌های مشمول اعمال می‌شود.
 
-## 4. اطلاعات محیطی مورد نیاز (بدون مقدار فرضی)
+## 4. اطلاعات واقعی محیط و وضعیت جاری
 
-| داده | وضعیت |
+| داده | مقدار و وضعیت مستند |
 |---|---|
-| مدل، معماری، نسخه RouterOS و package هر دو دستگاه | UNKNOWN |
-| CPU، RAM، Storage آزاد و baseline بار | UNKNOWN |
-| نام Interfaceها، WAN IPv4، gateway، MTU | UNKNOWN |
-| شبکه‌های داخلی، gateway سرورها، شبکه Container | UNKNOWN |
-| Routing tables، VRF، policy، NAT، filter، raw، mangle، FastTrack | UNKNOWN |
-| مسیر مدیریت و دسترسی اضطراری خارج از مسیر تغییر | UNKNOWN |
-| قابلیت Container، image، mount، startup و storage | UNKNOWN |
-| کانفیگ HAProxy، CDN، TLS، Backend و health check | UNKNOWN |
-| DNS داخلی، ایرانی و خارجی مورد اعتماد | UNKNOWN |
-| شبکه‌های مشمول، استثناهای IP/domain، Force Tunnel | UNKNOWN |
-| GitHub repository، branch، path فایل و روش احراز هویت | UNKNOWN |
-| سقف مصرف منابع و SLA مورد پذیرش | UNKNOWN |
+| مدل، معماری، نسخه و Package | IR RouterOS 7.13.3 x86؛ UN RouterOS 7.13.4 x86؛ Container در UN نصب و استفاده شد. |
+| CPU، RAM، Storage و baseline | گزارش baseline تاریخی: IR 4 CPU و UN 2 CPU، هر دو RAM 1952 MiB و disk 5.9 GiB. CPU Idle حدود صفر؛ RAM IR≈7% و UN≈3.6% تاریخی. بار Peak و فضای آزاد فعلی اندازه‌گیری نشده‌اند. |
+| Interface، WAN، Gateway، MTU | WAN هر دو ether1؛ LAN ایران ether2؛ WAN IP و Gateway واقعی خصوصی و در Repo منتشر نمی‌شوند. MTU: SSTP/L2TP=1450، GRE=1476، GRE-IPsec=1420، VXLAN=1450. |
+| LAN، GW سرورها و Container | 192.168.176.0/24، GW/DNS برابر 192.168.176.254؛ Agent .108، Atlas .109، میزبان .110. HAProxy bridge 172.30.100.1/24 و VETH .2. |
+| Routing/Policy/NAT/Firewall | FOREIGN و MPTM-CONTROL مجزا، Blackhole distance254 در هر مسیر، IR split/domestic NAT و no-inter-site NAT؛ UN foreign SNAT و Route برگشت؛ Routeهای اختصاصی Probe. ترتیب کامل FastTrack و raw، و Capture جامع عدم bypass آزمون نشده‌اند. |
+| مدیریت و Recovery | SSH مستقیم هر دو روتر بعد از Reboot احراز شد. Safe-Static زمان‌دار و Rollback Source آزموده شد. Backupهای خصوصی موجود؛ Restore کامل خارج دستگاه و کنسول اضطراری مستقل از هر خرابی آزمایش نشده. |
+| Container/image/mount/startup | HAProxy UN، image 3.2-alpine (3.2.29 تاریخی)، mount مسیر config، ریشه containers/haproxy، Start-on-boot فعال گزارش‌شده؛ Listener TCP8443. |
+| HAProxy/CDN/TLS/Backend | SNI passthrough و DNAT 443→8443 مشاهده شده؛ Backend HTTPS در LAN. FQDNها در Template نمونه، نام واقعی خصوصی. TLS خارجی نهایی/CDN روی Backup آزمایش نشده. |
+| DNS | DNS روتر ایران .254؛ DNS خارجی فقط FOREIGN، resolverهای خارجی شناخته‌شده طبق baseline، DNS داخلی/ایرانی از مسیر تأییدشده، کنترل UDP/TCP53 و DoT/DoQ. آزمون کامل domain classification و secondary failover باقی. |
+| Scope و استثناها/Force | LAN 192.168.176.0/24؛ MPTM-DIRECT-ALLOWED دارای 1980 CIDR معتبر؛ Force/Manual/Foreign DNS/Domestic DNS و اولویت Ruleها در Inventory. تست همه تعارض‌ها NOT TESTED. |
+| GitHub/Branch/Path/Authentication | Majid-Mahzarnia/MPTM، main، deployment و docs و releases/v4.1.0؛ انتشار مستندات با اتصال GitHub مجاز. Token و کلیدها خصوصی. انتشار runtime دیتابیس از RouterOS حذف شده. |
+| سقف مصرف منابع و SLA | عدد SLA مصوب اعلام نشده؛ شواهد کنترل‌پلین واقعی 61s برای UN و 107s برای IR تا ACK پس از Reboot. این اعداد قطعی کاربردی یا SLA نیستند. Benchmark بار/Throughput هنوز تصویب/تست نشده. |
 
-هیچ مقدار نمونه برای این موارد استفاده نمی‌شود. اطلاعات موجود فقط با مشاهده و تأیید مالک وارد IP Plan می‌شوند.
+مقادیر خصوصی به‌عمد جدا از Repo نگهداری می‌شوند؛ مقدار اندازه‌گیری‌نشده با عدد فرضی جایگزین نشده است.
 
 ## 5. خانواده‌های تونل و انتخاب
 
@@ -106,7 +106,7 @@ IPIPv6 بدون IPv6 عمومی تنها با بستر IPv6-over-IPv4 قابل �
 
 Health check از ایران: وضعیت interface، دسترسی peer داخل تونل، مسیر واقعی اینترنت خارجی، latency/loss و DNS. probe هر تونل نباید از تونل دیگر یا WAN مستقیم پاسخ بگیرد. بررسی سمت خارج برای مسیر برگشت و HAProxy لازم است. ICMP سبک؛ تست کاربردی دوره‌ای محدود؛ عدم اتکا به Running یا یک مقصد probe. آستانه شکست، بازیابی، interval، hysteresis، hold-down و اولویت پس از اندازه‌گیری تعیین می‌شوند. تغییر مکرر مسیر ممنوع. Failback پس از پایداری، انتخاب دستی با حفظ Kill Switch، ثبت تغییر وضعیت و علت.
 
-هماهنگی مسیر دوطرفه باید با روش Native کم‌مصرف و قابل آزمون انجام شود. خرابی کنترلر نباید به WAN ایران fallback ایجاد کند. روش هماهنگی (routing protocol یا کنترل سبک) هنوز انتخاب نشده است؛ race، split-brain، مسیر نامتقارن، قطع control plane و sessionهای موجود بررسی شوند. تغییر تونل لزوماً حفظ تمام TCP sessionها را تضمین نمی‌کند. MTU/MSS برای هر تونل جداگانه اندازه‌گیری شود؛ fragmentation و PMTUD بررسی شوند. خرابی WAN مشترک یا IP عمومی با تنوع پروتکل حل نمی‌شود.
+هماهنگی مسیر دوطرفه باید با روش Native کم‌مصرف و قابل آزمون انجام شود. خرابی کنترلر نباید به WAN ایران fallback ایجاد کند. روش هماهنگی جاری OSPF کنترل مجزا و Signal/ACK تراکنشی V4 با Live Proof است؛ race، split-brain، مسیر نامتقارن، قطع control plane و sessionهای موجود بررسی شوند. تغییر تونل لزوماً حفظ تمام TCP sessionها را تضمین نمی‌کند. MTU/MSS برای هر تونل جداگانه اندازه‌گیری شود؛ fragmentation و PMTUD بررسی شوند. خرابی WAN مشترک یا IP عمومی با تنوع پروتکل حل نمی‌شود.
 
 ## 7. Policy Routing و Kill Switch
 
@@ -139,6 +139,8 @@ NAT: خروج مستقیم در ایران، خروج خارجی در خارج،
 دوره پیشنهادی بررسی منابع هر شش ساعت، retry محدود با backoff، بدون loop پرمصرف. مقادیر نهایی پس از تست. ثبت نسخه، زمان آخرین موفقیت، تعداد prefix، اختلاف و خطا؛ SHA256 در صورت قابلیت واقعی Native، در غیر این صورت روش معتبر جایگزین با تأیید مالک. هیچ ادعای hash ساختگی.
 
 ## 10. GitHub
+
+**تصمیم نهایی مالک:** انتشار runtime دیتابیس از روتر به GitHub از محدوده حذف شد. Repo اکنون مرجع مستندات، کانفیگ‌های پاک‌سازی‌شده، کد و Release است. توضیحات زیر سابقه طرح اولیه‌اند، نه دستور فعال‌سازی انتشار runtime.
 
 مالک repository را معرفی و اتصال را مجاز می‌کند. فقط یک فایل نهایی داده در branch/path مورد تأیید تغییر می‌کند؛ هیچ README، workflow، فایل کمکی یا تغییر repository settings بدون اجازه. سند حاضر یک تحویل مستندات جداگانه است و محل آن باید مشخص شود تا با محدودیت تک فایل دیتابیس تعارض نداشته باشد.
 
@@ -186,7 +188,7 @@ Firewall و Blackhole پایدار پیش از امکان خروج خارجی؛ 
 
 ## 16. ماتریس پذیرش
 
-تمام موارد فعلاً NOT TESTED. گزارش نهایی برای هر مورد شامل زمان، دستگاه، نسخه، روش، expected، actual، evidence، PASS/FAIL/PARTIAL/NOT TESTED/UNKNOWN و اقدام اصلاحی است.
+وضعیت واقعی هر ۳۳ معیار در [جدول پذیرش فارسی](docs/fa/ACCEPTANCE.md) و [English traceability](docs/acceptance-t01-t33.md) ثبت شد. Reboot جداگانه طبق آخرین محدوده کاربر PASS بازیابی است؛ no-leak کامل، Failover فیزیکی و سایر سناریوها بدون شاهد کافی PASS نیستند.
 
 | ID | آزمون | انتظار |
 |---|---|---|
@@ -239,9 +241,9 @@ Backup و export قبل از تغییر، ذخیره امن خارج از دست
 - یک WAN/IP عمومی نقطه شکست مشترک است.
 - پروتکل خام محرمانگی ندارد؛ انتخاب رمزنگاری بر اساس داده.
 - failover لزوماً sessionهای موجود را حفظ نمی‌کند.
-- منابع GitHub و مجوزها هنوز ممیزی نشده‌اند.
-- روش هماهنگی route، DNS resolver، زمان‌بندی، آستانه‌ها، سقف منابع و schema فایل باز هستند.
-- هیچ اقدام اجرایی یا commit در زمان تهیه این سند انجام نشده است.
+- دو URL دیتابیس و دریافت HTTPS در روتر تأیید شده‌اند؛ مجوز بازتوزیع دیتاست ثالث مستقل بررسی نشده است.
+- هماهنگی route، سلامت و Renewal پیاده شده‌اند؛ DNS ثانویه/دامنه، سقف منابع و Recovery تراکنش ناقص هنوز پذیرش کامل ندارند.
+- اقدامات اجرایی و Commitهای جدید در Changelog و وضعیت پذیرش ثبت شده‌اند.
 
 ## 19. پیشنهادهای تکمیلی (خارج از محدوده تا تأیید)
 
@@ -249,6 +251,6 @@ Backup و export قبل از تغییر، ذخیره امن خارج از دست
 
 ## 20. Handoff
 
-در گفتگوی بعدی این سند مبنای ادامه است. ابتدا وضعیت واقعی و آخرین فاز تأییدشده بازیابی می‌شود. موارد انجام‌شده با شواهد حفظ و موارد نامعلوم ممیزی می‌شوند. تصمیم جدید فقط با ثبت دلیل و تأیید مالک جایگزین تصمیم قبلی خواهد شد. وضعیت فعلی DESIGN؛ هیچ فاز اجرایی تأیید نشده است.
+در گفتگوی بعدی این سند مبنای ادامه است. ابتدا وضعیت واقعی و آخرین فاز تأییدشده بازیابی می‌شود. موارد انجام‌شده با شواهد حفظ و موارد نامعلوم ممیزی می‌شوند. تصمیم جدید فقط با ثبت دلیل و تأیید مالک جایگزین تصمیم قبلی خواهد شد. وضعیت فعلی V4.1 + Startup Gate روی IR و V4 روی UN؛ بازیابی Reboot دوطرفه Agent/MCP تأیید شد. آزمون‌های خارج از محدوده آخر طبق ماتریس پذیرش باقی‌اند.
 
 </div>

@@ -1,7 +1,7 @@
 # Original master plan — English reference
 [Original Persian plan v1.2](../../MPTM-Master-Plan.md) · [Current acceptance 33 criteria](../acceptance-t01-t33.md)
 
-This is the English equivalent of the historical 23 December design scope; newer operator-approved implementation and evidence override historical DESIGN / UNKNOWN states. Runtime GitHub database publishing in original section 10/T18 was canceled. Not a ready bare-metal installer.
+This is the English equivalent of design scope + 24 December as-built update; newer operator-approved implementation and evidence supersede the original design states. Runtime GitHub database publishing in original section 10/T18 was canceled. Not a ready bare-metal installer.
 
 ## 1. Governing rules
 Do not guess addresses, interface names, output, test results, versions, capacity, credentials, source URLs, or alleged execution. UNKNOWN and NOT TESTED explicitly; PASS only real evidence; PARTIAL and FAIL separate. Historical evidence does not replace live readback. Begin with read-only discovery, no production modification, upgrade, reboot, deletion, reset, management route or firewall change without explicit authorization. Fixed scope; new features require owner approval. Version-compatible syntax/prechecks; reversible idempotent changes, postchecks and rollback, no arbitrary downloaded script execution. No secret in GitHub/exports/logs/screenshots. Security/no-leak before speed, then stability/resource/simplicity. Final coordinated reboot and auto-recovery evidence essential.
@@ -12,8 +12,22 @@ Two MikroTik routers, static public IPv4, no public IPv6, one foreign physical i
 ## 3. Logical topology
 Foreign WAN → HAProxy → independent routed tunnels → IR → backend; outbound domestic direct IR WAN, external/unknown selected tunnel→UN WAN, no healthy path DROP. VETH/bridge independent of WAN; no bridging L2 tunnels to LAN or each other. Private traversal without NAT, NAT only internet edge/required container publication. Preserve default gateway; use independent policy routing. See current diagrams in both languages.
 
-## 4. Required inventory
-Do not assume model/architecture/version/packages, CPU/RAM/storage/baseline load, WAN IP/gateway/MTU/interfaces, LAN/container networks, route tables/VRF/policy/NAT/filter/raw/mangle/FastTrack, independent management, container image/mount/start/storage, HAProxy/CDN/TLS/backend health, internal/domestic/foreign trusted DNS, subnets/exception/force-tunnel scopes, repository/branch/path/auth, acceptance resource ceiling/SLA. Owner confirms from discovery. Current sanitized values in implementation inventory; real public values remain private.
+## 4. Confirmed inventory and limitations
+
+| Area | Documented value |
+|---|---|
+| RouterOS/platform | IR 7.13.3 x86; UN 7.13.4 x86; UN container package used |
+| Historical baseline resources | IR four CPU, UN two CPU, both RAM 1952 MiB and storage 5.9 GiB; historical idle CPU ~0%, RAM IR~7%, UN~3.6%. Current free capacity/peak unmeasured. |
+| Interfaces and WAN | Both ether1 WAN, IR ether2 LAN; actual WAN IPv4/gateways kept private. SSTP/L2TP MTU1450, GRE1476, GRE-IPsec1420, VXLAN1450. |
+| Private networks | 192.168.176.0/24, IR gateway/DNS 192.168.176.254, Agent .108, Atlas .109, host .110; UN HAProxy 172.30.100.1/24 and VETH .2. |
+| Routing/policy/NAT/filter | FOREIGN, MPTM-CONTROL, isolated probe tables, three distance254 blackholes, domestic split, IR no-inter-site-NAT, UN SNAT and return route. Full raw/FastTrack and bypass capture not tested. |
+| Management/recovery | Direct SSH verified after both reboots; timed Safe-Static and source rollback evidence. Off-device backup restoration and emergency management through all failure cases not tested. |
+| HAProxy container | UN 3.2-alpine (3.2.29 historical), config mount, root containers/haproxy, start-on-boot reported, listener8443. |
+| Ingress/TLS | TCP SNI passthrough, DNAT443→8443 seen, HTTPS private backends. FQDNs privately configured; full external/CDN TLS on backup not tested. |
+| DNS | IR .254, foreign resolver protected only, approved domestic and internal direct; 53/853 guards. Full domain classification and secondary failover not accepted. |
+| Scope & exceptions | LAN and verified 1980-CIDR domestic list; forced/manual/direct/foreign DNS rule priorities documented. Full conflicts not tested. |
+| Repository | Majid-Mahzarnia/MPTM main; deployment, docs, releases/v4.1.0. Authorized GitHub connection; credentials private. Runtime database publishing canceled. |
+| Resource ceiling/SLA | No approved numeric SLA; actual route-invalid-to-ACK UN61s and IR107s, not measured application downtime; peak throughput untested. |
 
 ## 5. Tunnel candidates and selection
 IPIP protocol4 ~20B; GRE protocol47 ≥24B; EoIP L2/GRE ~42B; VXLAN L2/UDP ~50B with Ethernet; L2TPv2 PPP and L2TPv3 Ethernet IP/UDP variable; 6to4+IPIPv6 ~60B; WireGuard IPv4 UDP ~60B before padding; IPsec ESP/UDP, OpenVPN UDP/TCP, SSTP TLS/TCP variable. Verify version-specific support; benchmark, MTU, return, resource cost. L3 over L2 only with routed interface, no loops. GRE/EoIP share transport; not all candidates must be live. Plain transport lacks confidentiality and peer filtering is not encryption. No guarantee of invisibility or browser equivalence; check port conflicts with HAProxy. SSH forwarding preliminary TCP WinBox session (~296s) is not L3; native TUN/TAP or equivalent must prove TCP/UDP/ICMP, private no-NAT paths, backend/egress, MTU/MSS throughput/latency/CPU/RAM/auth key/host key/reconnect/reboot/kill switch. If unsupported BLOCKED, no extra worker/container without approval.
