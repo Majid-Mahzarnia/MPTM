@@ -1,3 +1,5 @@
+[فارسی / Persian](docs/fa/SECURITY.md)
+
 # Contributing
 
 Design reviews, corrections and reproducible test proposals are welcome. Read the master plan first.

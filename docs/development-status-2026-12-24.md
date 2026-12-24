@@ -1,3 +1,7 @@
+<div dir="ltr" align="left">
+
+[فارسی / Persian](fa/FAILURES.md)
+
 # Development state: V4.1 + Startup Gate
 
 ## Completed and observed
@@ -13,3 +17,5 @@
 IPsec availability after final reboot, physical asymmetric failure, all-link outage leak capture, application flow during backup and automatic reverse failback, full domain classification and domestic DNS secondary, changed-generation updater commit interruption/recovery, inbound HAProxy external TLS, throughput/CPU under load, off-device restore, direct management hardening. Do not assume complete production acceptance. The user narrowed the last live acceptance to sequential reboot, which passed.
 
 Detailed exact release files in deployment; [acceptance](acceptance-matrix.md), [inventory](implementation-inventory.md), [recovery](operations-runbook.md), [AI prompts](ai/CONTINUATION.en.md).
+
+</div>

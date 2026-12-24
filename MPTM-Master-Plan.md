@@ -1,3 +1,5 @@
+<div dir="rtl" align="right">
+
 > **Historical plan and stable scope reference.** As-built evidence now supersedes the original DESIGN status. See [latest checkpoint](docs/deployment-2026-12-24.md), [T01–T33 crosswalk](docs/acceptance-t01-t33.md), [v4.1.0 release record](releases/v4.1.0/README.md). Runtime GitHub database publishing in section 10/T18 was later removed by the operator. Repository documentation and release publishing are separately authorized. Do not interpret the original plan as an instruction to reconfigure a working router or claim all tests passed.
 
 # Multi-Protocol Tunnel Manager (MPTM)
@@ -29,6 +31,10 @@
 
 ## 3. معماری منطقی
 
+</div>
+
+<div dir="ltr" align="left">
+
 ```mermaid
 flowchart TD
  U[Internet Users] --> C[CDN]
@@ -44,6 +50,10 @@ flowchart TD
  F --> E[Foreign Internet]
  I -->|No healthy tunnel| D[Drop]
 ```
+
+</div>
+
+<div dir="rtl" align="right">
 
 شبکه VETH/Bridge کانتینر از WAN جداست. تونل‌های L2 به LAN یا یکدیگر Bridge نمی‌شوند. هر تونل مسیر L3 مستقل دارد. مسیر رفت و برگشت شبکه‌های خصوصی بدون NAT است. NAT فقط در مرز اینترنت و انتشار Container در صورت نیاز. Default Gateway موجود تغییر نمی‌کند؛ Policy Routing مستقل برای شبکه‌های مشمول اعمال می‌شود.
 
@@ -240,3 +250,5 @@ Backup و export قبل از تغییر، ذخیره امن خارج از دست
 ## 20. Handoff
 
 در گفتگوی بعدی این سند مبنای ادامه است. ابتدا وضعیت واقعی و آخرین فاز تأییدشده بازیابی می‌شود. موارد انجام‌شده با شواهد حفظ و موارد نامعلوم ممیزی می‌شوند. تصمیم جدید فقط با ثبت دلیل و تأیید مالک جایگزین تصمیم قبلی خواهد شد. وضعیت فعلی DESIGN؛ هیچ فاز اجرایی تأیید نشده است.
+
+</div>

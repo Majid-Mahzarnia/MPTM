@@ -1,3 +1,7 @@
+<div dir="ltr" align="left">
+
+[فارسی / Persian](fa/FAILURES.md)
+
 # Tunnel engineering and test history
 Reconstructed from conversation records; not raw logs. WAN addresses and credentials omitted.
 - IPIP: failed, protocol 4 TX without RX; removed both ends.
@@ -24,3 +28,5 @@ IR SSH recovered25s, seven sessions44s; UN SSH12s, sessions31s. Direct DF1500 10
 - GRE-over-IPsec endpoint /32 routing added after error 22; IR overlay ping 5/5, mean 90.582ms. Later IPsec health probe went down; do not treat historical link success as current availability.
 - V4 live renewal, SSTP→IPsec controlled health-probe switch ACK40–47, timed rollback, and SSTP token wrap 31→16 passed. 56s route-selection interval, not service outage.
 - UN reboot automatic recovery 61s to ACK. IR required V4.1 local health and Startup Gate; final separate reboot recovery 107s to ACK, Agent HTTP200 and MCP OK after retry. [Full acceptance](acceptance-matrix.md).
+
+</div>

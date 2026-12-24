@@ -1,3 +1,7 @@
+<div dir="ltr" align="left">
+
+[فارسی / Persian](fa/CHANGELOG.md)
+
 # Engineering changelog — December 2026
 - Dec 23: clean baselines restored, identities and time configured, IPv6 disabled; candidate tunnel evaluation and reboot recovery; seven retained.
 - Dec 23–24: routed GRE over IPsec integrated, scoped failover and blackhole tests; shadow health manager; OSPF coordination and independent probes staged.
@@ -12,3 +16,5 @@ Exact timestamps and raw exports are not available for every change. See test hi
 - Activated OSPF authenticated control and fresh transaction-probe coordination; V1/V2/V3 corrections, V4 lease and renewal proof, controlled IPsec switch and timed rollback accepted.
 - IR V4.1 health local-state implementation and Startup Gate after early-reboot issue; both separate reboot tests and Agent/MCP recovery passed. Other final failure scenarios expressly not tested.
 - Published version-recorded control-plane bundle with hashes, exact staging/scheduler CLI, rollback, recovery runbook, sanitized configs, architecture, current status, future proposals, English and Persian AI prompts. No router config changed during publication.
+
+</div>

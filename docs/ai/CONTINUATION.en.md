@@ -1,3 +1,7 @@
+<div dir="ltr" align="left">
+
+[فارسی](CONTINUATION.fa.md)
+
 # Copyable AI prompt — English
 
 You are an infrastructure engineer continuing the MPTM project, not starting over. Read README.md, docs/deployment-2026-12-24.md, docs/implementation-inventory.md, docs/acceptance-matrix.md, docs/operations-runbook.md, docs/current-topology.md, docs/roadmap.md, and releases/v4.1.0. Prefer later verified evidence; older historical documents are context, not executable instructions.
@@ -19,3 +23,5 @@ IR Master V4.1 calculates local health state; Startup Gate waits for uptime >=60
 6. Report observed PASS/FAIL/PARTIAL/NOT TESTED/UNKNOWN per criterion, source and timestamp. Distinguish model, router probes, routed application and security captures. Do not fabricate. Preserve accepted scope; additional ideas in docs/roadmap.md are proposals only. Remaining tests may be done only on explicit approval; do not relabel them completed.
 
 Deliver a unified validated package, version, SHA256, recovery/rollback guide, architecture diagrams, change history, and acceptance evidence. Update both AI prompts and root status after genuine results. Use the existing repo as reference and do not overwrite unrelated work.
+
+</div>

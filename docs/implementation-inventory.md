@@ -1,3 +1,7 @@
+<div dir="ltr" align="left">
+
+[فارسی / Persian](fa/DEPLOYMENT.md)
+
 # Implementation inventory (current + known historical details)
 
 ## RouterOS baseline
@@ -21,3 +25,5 @@ Sources HTTPS certificate verification: ipverse/country-ip-blocks country/ir/ipv
 
 ## Publishing
 UN HAProxy container 3.2-alpine, bridge 172.30.100.1, container .2, TCP listener8443, DNAT public443 to container8443. TLS SNI passthrough to private backends, no application termination on RouterOS. [Generic HAProxy template](../deployment/haproxy.cfg). Backend TLS verification/availability from external clients must be accepted separately.
+
+</div>

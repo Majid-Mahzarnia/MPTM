@@ -1,3 +1,7 @@
+<div dir="ltr" align="left">
+
+[فارسی / Persian](fa/DEPLOYMENT.md)
+
 # Latest deployment checkpoint — 2026-12-24 Tehran
 Supersedes earlier static-only checkpoint. Source: sanitized operator terminal observations, not a byte-for-byte export of the complete routers.
 
@@ -29,3 +33,5 @@ Both routers returned automatically after separate reboots. Rollback scheduler r
 | VXLAN | 10.250.0.13 | 10.250.0.14 | 60 | No |
 
 IR server/responder and UN client/initiator where protocol has roles, symmetric GRE/VXLAN otherwise. WAN endpoints, public ports used for private management, WAN gateways, secrets, certificate fingerprints and machine-specific MACs must be set privately, not copied from logs.
+
+</div>

@@ -1,3 +1,7 @@
+<div dir="ltr" align="left">
+
+[فارسی / Persian](fa/ACCEPTANCE.md)
+
 # Acceptance evidence — 2026-12-24 Tehran time (UTC+03:30)
 
 | Item | Status | Observation |
@@ -20,3 +24,5 @@
 | Live HAProxy external TLS on backup | NOT TESTED | Route path observed; actual external request not independently confirmed. |
 
 Neither 61s nor 107s is a measured user-application outage or SLA. No claim of zero packet leakage is made without a capture.
+
+</div>

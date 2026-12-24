@@ -1,3 +1,7 @@
+<div dir="ltr" align="left">
+
+[فارسی / Persian](fa/DEPLOYMENT.md)
+
 > **Historical conceptual diagram.** Actual current V4.1 + Startup Gate topology is in [current-topology.md](current-topology.md). The runtime GitHub data publication shown in the old diagram was removed by operator decision. Other design intentions without evidence remain proposals.
 
 # Architecture reference
@@ -78,3 +82,5 @@ stateDiagram-v2
 ```
 
 These diagrams are conceptual, not RouterOS configuration. See the master plan for unresolved coordination, security and resource constraints.
+
+</div>

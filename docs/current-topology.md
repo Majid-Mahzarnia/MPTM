@@ -1,3 +1,7 @@
+<div dir="ltr" align="left">
+
+[فارسی / Persian](fa/DEPLOYMENT.md)
+
 # Current as-built topology (sanitized)
 ![V4.1 protected control plane](current-topology.svg)
 
@@ -30,3 +34,5 @@ flowchart TD
  N --> Q
  P -->|Health / route / ACK lost| W
 ```
+
+</div>

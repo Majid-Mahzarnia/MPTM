@@ -1,3 +1,7 @@
+<div dir="ltr" align="left">
+
+[فارسی / Persian](fa/RUNBOOK.md)
+
 # Operations and recovery — current V4.1
 
 ## Safe start
@@ -31,3 +35,5 @@ If V4 negotiation stalls and both direct management sessions are accessible, coo
 
 ## Important
 The last live reboot acceptance passed. Other tests marked NOT TESTED remain proposals only. No claims of all-link leak-free production or current IPsec availability.
+
+</div>

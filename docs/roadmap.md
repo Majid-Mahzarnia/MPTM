@@ -1,3 +1,7 @@
+<div dir="ltr" align="left">
+
+[فارسی / Persian](fa/ROADMAP.md)
+
 # Roadmap and future proposals — not authorized production changes
 | Priority | Proposal and acceptance |
 |---|---|
@@ -13,3 +17,5 @@
 | 10 | Status and monitoring: export read-only health, active lane, last ACK, database generation, watchdog and recovery duration without secrets; alerts only on meaningful failures and recovery. |
 
 Reboot acceptance selected by operator is completed; these are not additional changes approved in the present session.
+
+</div>

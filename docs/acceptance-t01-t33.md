@@ -1,3 +1,7 @@
+<div dir="ltr" align="left">
+
+[فارسی / Persian](fa/ACCEPTANCE.md)
+
 # Original Master Plan acceptance traceability — T01–T33
 
 This crosswalk preserves the original 1.2 master-plan criteria. The user narrowed the final live acceptance window to sequential reboot recovery. A PASS for a narrower observation in the release evidence does not make the entire original test PASS. Evidence status as of 2026-12-24, Tehran time.
@@ -39,3 +43,5 @@ This crosswalk preserves the original 1.2 master-plan criteria. The user narrowe
 | T33 | Native SSH reconnect/reboot | PARTIAL | Direct SSH access restored following sequential router reboots; no accepted native SSH L3 transport test. |
 
 See [detailed timestamped acceptance](acceptance-matrix.md). Partial/untested are not approved tasks for automatic testing; request authorization and protect existing production. The user only requested reboot acceptance in the final window and that scoped test passed.
+
+</div>
