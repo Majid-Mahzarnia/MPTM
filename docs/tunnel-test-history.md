@@ -17,3 +17,10 @@ Reconstructed from conversation records; not raw logs. WAN addresses and credent
 - GRE over IPsec: loopbacks .33/.34, routed .61/.62, MTU1420, keepalive1s,3, fast path disabled. 10/10 both directions DF1420 ~90ms. Policy disabled caused tunnel down and scoped cleartext drop counter increment; restored successfully. SSTP to IPsec and IPsec to L2TPv3 IP transitions yielded internet20/20. UN WAN capture 15 outgoing and 15 replies over ~11.7s; IR WAN no matching packets during observed interval. All seven down: blackhole both ends, scoped ping0/5; restored SSTP internet20/20.
 ## Reboots
 IR SSH recovered25s, seven sessions44s; UN SSH12s, sessions31s. Direct DF1500 10/10 each. Idle CPU0%, RAM IR~7%, UN~3.6%. Later IR manager restart demonstrated shadow IPsec selection while SSTP route remained active and internet down; UN SSTP RTT251.736ms vs250ms threshold. No throughput benchmark, exact failover time, full LAN outage or final reboot acceptance.
+
+
+## 24 December later verified control-plane changes
+- IR foreign LAN NAT fix: correct private source reached UN, expected egress and HTTP 200 returned; domestic list split verified.
+- GRE-over-IPsec endpoint /32 routing added after error 22; IR overlay ping 5/5, mean 90.582ms. Later IPsec health probe went down; do not treat historical link success as current availability.
+- V4 live renewal, SSTP→IPsec controlled health-probe switch ACK40–47, timed rollback, and SSTP token wrap 31→16 passed. 56s route-selection interval, not service outage.
+- UN reboot automatic recovery 61s to ACK. IR required V4.1 local health and Startup Gate; final separate reboot recovery 107s to ACK, Agent HTTP200 and MCP OK after retry. [Full acceptance](acceptance-matrix.md).

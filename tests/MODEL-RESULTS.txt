@@ -1,0 +1,15 @@
+test_ack_loss (__main__.Cases.test_ack_loss) ... ok
+test_health_switch (__main__.Cases.test_health_switch) ... ok
+test_ipsec (__main__.Cases.test_ipsec) ... ok
+test_ir_restart (__main__.Cases.test_ir_restart) ... ok
+test_normal_renew_wrap (__main__.Cases.test_normal_renew_wrap) ... ok
+test_plaintext_excluded (__main__.Cases.test_plaintext_excluded) ... ok
+test_signal_loss (__main__.Cases.test_signal_loss) ... ok
+test_stale_ack (__main__.Cases.test_stale_ack) ... ok
+test_total_loss (__main__.Cases.test_total_loss) ... ok
+test_un_restart (__main__.Cases.test_un_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.004s
+
+OK

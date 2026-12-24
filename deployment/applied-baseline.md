@@ -1,3 +1,5 @@
+> **HISTORICAL / DO NOT EXECUTE.** The commands below describe a superseded static-only phase and can disable the current V4.1 controls and split routing. For active setup and recovery, use [current runbook](../docs/operations-runbook.md) and accepted release. Retained solely as engineering history.
+
 # Applied baseline commands
 Reconstructed from the applied deployment conversation. Not a complete fresh-install export. Existing named routes, lists and rules are prerequisites. Do not blindly import into another router.
 ## UN

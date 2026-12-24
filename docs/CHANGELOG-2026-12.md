@@ -5,3 +5,10 @@
 - Dec 24: GitHub runtime database publishing removed by operator; static all-foreign LAN baseline activated, direct WAN LAN drop, router DNS activated; Agent operation confirmed by operator.
 - Dec 24: sanitized deployment documentation, test history, inventory, acceptance matrix, baseline commands, topology, runbook and continuation prompt published.
 Exact timestamps and raw exports are not available for every change. See test history for measured evidence and acceptance matrix for remaining gates.
+
+
+## 24 December current release v4.1.0
+- Corrected IR intersite NAT exception, enabled and validated domestic IPv4 split; two-source mathematical overlap and 1,980 entries, no-change LKG and 6h updater confirmed.
+- Activated OSPF authenticated control and fresh transaction-probe coordination; V1/V2/V3 corrections, V4 lease and renewal proof, controlled IPsec switch and timed rollback accepted.
+- IR V4.1 health local-state implementation and Startup Gate after early-reboot issue; both separate reboot tests and Agent/MCP recovery passed. Other final failure scenarios expressly not tested.
+- Published version-recorded control-plane bundle with hashes, exact staging/scheduler CLI, rollback, recovery runbook, sanitized configs, architecture, current status, future proposals, English and Persian AI prompts. No router config changed during publication.

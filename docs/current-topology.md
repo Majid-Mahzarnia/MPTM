@@ -1,49 +1,32 @@
-# Current and target topology
-## Operational baseline (operator reported working Agent)
+# Current as-built topology (sanitized)
+![V4.1 protected control plane](current-topology.svg)
+
 ```mermaid
 flowchart LR
- A[Agent / Atlas LAN] --> I[MPTM-IR gateway and DNS]
- I --> F[FOREIGN routing table]
- F --> T[Seven tunnels: static distance]
- T --> U[MPTM-UN]
- U --> N[WAN source NAT]
+ A[LAN/Agent/Atlas] --> I[IR Master V4.1 + Gate]
+ I -->|Validated domestic| D[IR WAN]
+ I -->|Foreign| T[Encrypted SSTP / GRE over IPsec]
+ T --> U[UN Return V4]
+ U --> N[Foreign WAN SNAT]
  N --> W[Internet]
- F --> B[Blackhole fallback]
- I -. LAN direct WAN blocked .-> X[IR WAN]
+ I <-->|OSPF control / Signal / fresh ACK| U
+ I --> B[Blackhole on invalid path]
+ U --> B
+ C[Client / CDN] --> U --> H[HAProxy TCP 8443] --> I --> A
 ```
-## DNS
+Only two encrypted lanes may carry protected data. The other five tunnel paths remain engineering/control paths, not protected fallback.
+
 ```mermaid
 flowchart TD
- L[LAN DNS client] --> R[IR DNS cache]
- R --> Q{Domain .ir?}
- Q -->|Yes| D[Domestic resolver via IR]
- Q -->|No| F[Foreign resolver via FOREIGN]
- F --> T[Selected tunnel]
- F --> B[Blackhole when no route]
+ S[Boot] --> W[Watchdog: protected blackholes]
+ S --> G{Uptime ≥60s and encrypted probes ready?}
+ G -->|No| W
+ W --> G
+ G -->|Yes| M[Master local health: 3 fresh good]
+ M --> Q[Publish fresh token]
+ Q --> R[UN validates return route + ACK]
+ R --> P[IR proves ACK and applies same lane]
+ P --> N[Renew with old+new token overlap]
+ N --> Q
+ P -->|Health / route / ACK lost| W
 ```
-## Target inbound publishing — not activated
-```mermaid
-flowchart LR
- C[Client / CDN] --> U[UN WAN TCP443]
- U --> H[DNAT to HAProxy 8443]
- H --> S{TLS SNI}
- S --> A[Agent 192.168.176.108:443]
- S --> B[Atlas 192.168.176.109:443]
- A -. routed return .-> H
- B -. routed return .-> H
-```
-## Target database and coordination — staged, not accepted
-```mermaid
-flowchart TD
- S[Independent validated sources] --> V[Validate and normalize]
- V -->|Reject| L[Retain last known good]
- V -->|Accept| B[Inactive bank]
- B --> C[Safe commit and recovery journal]
- C --> R[Routing / guard / NAT]
- H[Per-path health] --> M[IR master]
- M --> K[UN return manager]
- K --> A[ACK and lease]
- A --> M
- M -->|No valid path| X[Blackhole]
-```
-No public router addresses shown. See deployment and acceptance documents for limitations.
