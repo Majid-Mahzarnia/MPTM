@@ -1,3 +1,5 @@
+> **Historical (2026-12-26):** describes the removed V4.1 design. Current design: [README](../../README.md).
+
 # Original master plan — English reference
 [Original Persian plan v1.2](../../MPTM-Master-Plan.md) · [Current acceptance 33 criteria](../acceptance-t01-t33.md)
 
@@ -75,4 +77,4 @@ RouterOS limitations, DB size/native resource conflicts, stale geo allocations, 
 Light existing monitoring, DB-age/change alerts, approved periodic recovery drills, exception/token review, RPKI/BGP as corroboration not geography proof, independent WAN if needed. No automatic authorization.
 
 ## 20. Handoff
-Read actual latest deployment and approved phase. Preserve accepted evidence and inspect unknowns; later documented operator decision supersedes old design. Use [English AI prompt](../ai/CONTINUATION.en.md), [Persian](../ai/CONTINUATION.fa.md), [runbook](../operations-runbook.md), [release record](../../releases/v4.1.0/README.md).
+Read actual latest deployment and approved phase. Preserve accepted evidence and inspect unknowns; later documented operator decision supersedes old design. Use [English AI prompt](../ai/CONTINUATION.en.md), [Persian](../ai/CONTINUATION.fa.md), [runbook](../operations-runbook.md), [release record](https://github.com/Majid-Mahzarnia/MPTM/blob/v4.1.0/releases/v4.1.0/README.md).

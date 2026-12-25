@@ -1,3 +1,5 @@
+> **Historical (2026-12-26):** describes the removed V4.1 design. Current design: [README](../../README.md).
+
 <div dir="rtl" align="right">
 
 # وضعیت واقعی، معماری و تنظیمات MPTM
@@ -37,6 +39,6 @@ Netwatch HEALTH هر 5s، INTERNET هر 15s در جداول مستقل MPTM-PROB
 دو منبع HTTPS دارای اعتبارسنجی گواهی: ipverse/country-ip-blocks و aminvakil/ir-ip-list. اشتراک ریاضی بازه‌ها، نه صرفاً متن CIDR. 1980 CIDR مشترک با 10,840,576 آدرس. لیست فعال MPTM-DIRECT-ALLOWED، STAGE، LKG و LKG-NEXT. V2 اجرای بدون تغییر و تعداد LKG را PASS کرد؛ Scheduler هر6h فعال است. توقف امن در Transaction ناقص وجود دارد ولی بازیابی خودکار نسخه تغییر یافته هنوز NOT TESTED. فایل تاریخی فقط مرجع است؛ نه اجرای خودکار.
 HAProxy نسخه تاریخی 3.2-alpine، TCP SNI passthrough روی 8443، DNAT عمومی 443 به VETH کانتینر فعال مشاهده شد. Backendها HTTPS خصوصی‌اند. Template [HAProxy](../../deployment/haproxy.cfg) و [Netplan](../../deployment/agent-netplan.yaml) با FQDN نمونه، مقادیر خصوصی و اعتبارسنجی. TLS خارجی واقعی و Backup path بعد از V4.1 مستقلاً آزمایش نشده.
 
-[English release control plane](../../releases/v4.1.0/README.md) · [گزارش پذیرش فارسی](ACCEPTANCE.md) · [بازیابی فارسی](RUNBOOK.md)
+[English release control plane](https://github.com/Majid-Mahzarnia/MPTM/blob/v4.1.0/releases/v4.1.0/README.md) · [گزارش پذیرش فارسی](ACCEPTANCE.md) · [بازیابی فارسی](RUNBOOK.md)
 
 </div>

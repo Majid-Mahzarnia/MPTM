@@ -1,3 +1,5 @@
+> **Historical (2026-12-26):** describes the removed V4.1 design. Current design: [README](../README.md).
+
 > **HISTORICAL / DO NOT EXECUTE.** The commands below describe a superseded static-only phase and can disable the current V4.1 controls and split routing. For active setup and recovery, use [current runbook](../docs/operations-runbook.md) and accepted release. Retained solely as engineering history.
 
 # Applied baseline commands

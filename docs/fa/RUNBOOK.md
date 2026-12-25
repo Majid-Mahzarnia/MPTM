@@ -1,7 +1,9 @@
+> **Historical (2026-12-26):** describes the removed V4.1 design. Current design: [README](../../README.md).
+
 <div dir="rtl" align="right">
 
 # راه‌اندازی، نگهداری، مراقبت‌ها و بازیابی ساده
-[English operations runbook](../operations-runbook.md) · [نسخه و هش](../../releases/v4.1.0/README.fa.md)
+[English operations runbook](../operations-runbook.md) · [نسخه و هش](https://github.com/Majid-Mahzarnia/MPTM/blob/v4.1.0/releases/v4.1.0/README.fa.md)
 
 ## پیش از کار
 مدیریت مستقیم هر دو روتر و کنسول اضطراری را حفظ کنید؛ Backup خصوصی رمزنگاری‌شده و Export پاک‌سازی‌شده تهیه کنید. Backup واقعی خارج دستگاه هنوز Restore عملی تأییدشده ندارد. هیچ رمز، PSK، Token، IP عمومی، WAN Gateway، MAC یا لاگ خام را در GitHub نگذارید. تغییر Rule/Port مدیریت، ارتقا، ریبوت، حذف، Reset و آزمایش قطع بدون مجوز ممنوع. در RouterOS از Ctrl+L استفاده کنید، نه دستور clear؛ بلوک Paste یک خط با semicolon. هویت دستگاه را قبل از تغییر احراز کنید.

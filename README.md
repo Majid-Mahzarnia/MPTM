@@ -4,23 +4,33 @@
 
 اتصال دو روتر MikroTik (ایران و خارج) با چند تونل، تفکیک ترافیک ایران و خارج، و پشتیبان‌گیری مسیر.
 
-[English](#mptm--multi-protocol-tunnel-manager) · [وضعیت زنده](docs/live-state-2026-12-25.md) · [گزارش رخداد](docs/fa/INCIDENT-2026-12-25.md) · [تغییرات](docs/fa/CHANGELOG.md)
+[English](#mptm--multi-protocol-tunnel-manager)
 
-## طرح فعلی (۲۶ دسامبر ۲۰۲۶)
+![معماری](docs/diagrams/topology-fa-2026-12.svg)
 
 | اولویت | مسیر | رمزنگاری |
 | --- | --- | --- |
 | ۱ (فعال) | IPsec + GRE | دارد |
 | ۲ | SSTP | دارد |
-| ۳ | GRE | ندارد |
-| ۴ | L2TPv3-IP | ندارد |
+| ۳ | GRE | **ندارد** |
+| ۴ | L2TPv3-IP | **ندارد** |
 
-- مسیرها ثابت‌اند. پشتیبان وقتی فعال می‌شود که سر دیگر مسیر بالاتر به ping جواب ندهد.
-- `MPTM-IPsec-Guard` اگر IPsec ناپایدار شود، یک‌طرفه به SSTP برمی‌گردد.
-- ترافیک ایران (فهرست IP و دامنه‌های `.ir`) مستقیم می‌رود. فهرست در [MPTM-Database](https://github.com/Majid-Mahzarnia/MPTM-Database) منتشر می‌شود.
-- **کنترل‌کننده‌ی تعویض خودکار V4.1 در ۲۶ دسامبر حذف شد**، چون جابه‌جایی مکرر مسیر هنگام نوسان کیفیت ارتباط کاربران را مختل می‌کرد. سابقه‌اش در تاریخچه‌ی گیت و تگ `v4.1.0` است.
+![تفکیک ترافیک](docs/diagrams/traffic-fa-2026-12.svg)
 
-اسناد دیگر پوشه‌ی `docs` که V4.1 را توصیف می‌کنند، تاریخی‌اند.
+![پشتیبان‌گیری](docs/diagrams/failover-fa-2026-12.svg)
+
+| سند | موضوع |
+| --- | --- |
+| [نصب و راه‌اندازی](docs/fa/INSTALL.md) | ترتیب کار |
+| [رفع اشکال](docs/fa/TROUBLESHOOTING.md) | نشانه و راه حل |
+| [پرامپت‌ها](docs/prompts.md) | درخواست‌های پروژه و پرامپت ادامه‌ی کار |
+| [نمونه‌ی env](env.example/README.md) | مقادیر خصوصی |
+| [گزارش رخداد](docs/fa/INCIDENT-2026-12-25.md) · [تحلیل حمله](docs/fa/ATTACK-ANALYSIS-2026-12-26.md) | امنیت |
+| [تغییرات](docs/fa/CHANGELOG.md) · [وضعیت زنده](docs/live-state-2026-12-25.md) | تاریخچه |
+
+فهرست IP ایران در [MPTM-Database](https://github.com/Majid-Mahzarnia/MPTM-Database) منتشر می‌شود.
+
+**محدودیت‌ها:** نصب از صفر روی روتر خام آزمایش نشده است. دو مسیر آخر رمز ندارند. پیش از استفاده RouterOS را به 7.23.6 یا بالاتر ببرید.
 
 </div>
 
@@ -28,24 +38,30 @@
 
 # MPTM — Multi-Protocol Tunnel Manager
 
-Two MikroTik routers (Iran and abroad) joined by several tunnels, with domestic/foreign split and route fallback.
+Two MikroTik routers (Iran and abroad) joined by several tunnels, with a domestic/foreign split and route fallback.
 
-[Live state](docs/live-state-2026-12-25.md) · [Incident report](docs/security/INCIDENT-2026-12-25.md) · [Changelog](docs/CHANGELOG-2026-12.md)
+![Topology](docs/diagrams/topology-en-2026-12.svg)
 
-## Current design (2026-12-26)
+- Static routes: IPsec+GRE (5), SSTP (10), GRE (30), L2TPv3-IP (40). **The last two are not encrypted.**
+- `MPTM-IPsec-Guard` returns one way to SSTP when IPsec turns unstable.
+- Iranian IP ranges and `.ir` names go direct. If every lane is down, foreign traffic is blackholed, not leaked.
 
-| Priority | Lane | Encrypted |
-| --- | --- | --- |
-| 1 (active) | IPsec + GRE | yes |
-| 2 | SSTP | yes |
-| 3 | GRE | no |
-| 4 | L2TPv3-IP | no |
+![Traffic split](docs/diagrams/traffic-en-2026-12.svg)
 
-- Routes are static. A backup takes over when the far end of the higher lane stops answering ping.
-- `MPTM-IPsec-Guard` returns one way to SSTP if IPsec turns unstable.
-- Iranian traffic (IP list and `.ir` names) goes direct. The list is published to [MPTM-Database](https://github.com/Majid-Mahzarnia/MPTM-Database).
-- **The V4.1 automatic switching controller was removed on 2026-12-26**: repeated switching on unstable quality would disrupt users. It remains in Git history and tag `v4.1.0`.
+![Failover](docs/diagrams/failover-en-2026-12.svg)
 
-Other documents under `docs` that describe V4.1 are historical.
+| Document | Topic |
+| --- | --- |
+| [Installation](docs/en/INSTALL.md) | step by step |
+| [Troubleshooting](docs/en/TROUBLESHOOTING.md) | symptom and fix |
+| [Prompts](docs/prompts.md) | the project's prompts and a prompt to continue with |
+| [env.example](env.example/README.md) | private values |
+| [As-built configuration](config/as-built/) | sanitized router exports |
+| [Incident](docs/security/INCIDENT-2026-12-25.md) · [Attack analysis](docs/security/ATTACK-ANALYSIS-2026-12-26.md) | security |
+| [Changelog](docs/CHANGELOG-2026-12.md) · [Live state](docs/live-state-2026-12-25.md) | history |
 
-[License](LICENSE) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+**Limits:** a from-scratch installation has not been tested. Upgrade RouterOS to 7.23.6 or later before use.
+
+The V4.1 automatic switching controller was removed on 2026-12-26; documents that describe it are marked historical.
+
+[License](LICENSE) (MIT) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)

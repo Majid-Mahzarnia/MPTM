@@ -3,6 +3,8 @@
 [فارسی / Persian](fa/CHANGELOG.md)
 
 # Engineering changelog — December 2026
+- Dec 26: installation and troubleshooting guides, new diagrams, prompts and `env.example` added; as-built refreshed.
+- Dec 26: unused test entries, disabled rules, old database scripts, OpenVPN profile/certificate and old files removed from the routers; DNS leak check passed.
 - Dec 26: VXLAN, L2TPv2, L2TPv3-UDP and OpenVPN leftovers removed from both routers.
 - Dec 26: V4.1 controller, its OSPF control plane, deployment files, release package and model tests removed.
 - Dec 26: L2TPv3-IP added as fourth lane (not encrypted).

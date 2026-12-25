@@ -1,3 +1,5 @@
+> **Historical (2026-12-26):** describes the removed V4.1 design. Current design: [README](../../README.md).
+
 <div dir="rtl" align="right">
 
 # پرامپت قابل کپی برای AI — فارسی

@@ -1,0 +1,4 @@
+/env/
+*.rif
+*.backup
+*token*.txt

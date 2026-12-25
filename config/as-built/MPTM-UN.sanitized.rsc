@@ -8,7 +8,7 @@
 /interface bridge add name=mptm-haproxy-bridge protocol-mode=none
 /interface bridge add name=mptm-ipsec-loopback protocol-mode=none
 /interface ethernet set [ find default-name=ether1 ] disable-running-check=no
-/interface sstp-client add authentication=mschap2 connect-to=192.0.2.10 disabled=no keepalive-timeout=5 max-mru=1450 max-mtu=1450 name=mptm-sstp password=REDACTED pfs=yes tls-version=only-1.2 user=mptm-un-sstp verify-server-certificate=yes
+/interface sstp-client add authentication=mschap2 connect-to=192.0.2.10 disabled=no keepalive-timeout=5 max-mru=1450 max-mtu=1450 name=mptm-sstp pfs=yes tls-version=only-1.2 user=mptm-un-sstp verify-server-certificate=yes
 /interface gre add keepalive=1s,3 local-address=198.51.100.20 mtu=1476 name=mptm-gre remote-address=192.0.2.10
 /interface gre add allow-fast-path=no keepalive=1s,3 local-address=10.250.0.34 mtu=1420 name=mptm-ipsec-gre remote-address=10.250.0.33
 /interface veth add address=172.30.100.2/24 gateway=172.30.100.1 gateway6="" name=mptm-haproxy-veth
@@ -17,20 +17,18 @@
 /ip ipsec proposal add auth-algorithms="" enc-algorithms=aes-128-gcm name=mptm-ipsec pfs-group=modp2048
 /port set 0 name=serial0
 /port set 1 name=serial1
-/interface l2tp-client add allow=mschap2 connect-to=192.0.2.10 disabled=no keepalive-timeout=30 l2tp-proto-version=l2tpv3-ip l2tpv3-circuit-id=MPTM-V3 name=mptm-l2tpv3-ip password=REDACTED profile=default user=mptm-un-v3-ip
+/interface l2tp-client add allow=mschap2 connect-to=192.0.2.10 disabled=no keepalive-timeout=30 l2tp-proto-version=l2tpv3-ip l2tpv3-circuit-id=MPTM-V3 name=mptm-l2tpv3-ip profile=default user=mptm-un-v3-ip
 /container add hostname=haproxy interface=mptm-haproxy-veth logging=yes mounts=MPTM-HAPROXY-CONFIG root-dir=containers/haproxy start-on-boot=yes workdir=/var/lib/haproxy
 /container config set registry-url=https://registry-1.docker.io tmpdir=mptm-container-tmp
 /interface bridge port add bridge=mptm-haproxy-bridge interface=mptm-haproxy-veth
 /ip neighbor discovery-settings set discover-interface-list=none
 /ipv6 settings set accept-redirects=no accept-router-advertisements=no disable-ipv6=yes forward=no
-/ip address add address=192.168.88.5/24 comment="default configuration" interface=*1 network=192.168.88.0
 /ip address add address=198.51.100.20/27 interface=ether1 network=198.51.100.0
 /ip address add address=10.250.0.6/30 comment=MPTM-GRE interface=mptm-gre network=10.250.0.4
 /ip address add address=10.250.0.34 comment=MPTM-IPSEC interface=mptm-ipsec-loopback network=10.250.0.34
 /ip address add address=10.250.0.62/30 comment=MPTM-IPSEC-GRE interface=mptm-ipsec-gre network=10.250.0.60
 /ip address add address=172.30.100.1/24 comment=MPTM-HAPROXY-GATEWAY interface=mptm-haproxy-bridge network=172.30.100.0
 /ip dns set servers=1.1.1.1
-/ip firewall address-list add address=10.250.0.45 comment=MPTM-INITIAL-SSTP disabled=yes list=MPTM-SELECTED-PEER
 /ip firewall filter add action=drop chain=output comment=MPTM-IPSEC-GRE-NO-LEAK dst-address=10.250.0.33 ipsec-policy=out,none protocol=gre src-address=10.250.0.34
 /ip firewall filter add action=drop chain=input comment=MPTM-IPSEC-GRE-IN-PROTECT dst-address=10.250.0.34 ipsec-policy=in,none protocol=gre src-address=10.250.0.33
 /ip firewall filter add action=drop chain=input comment=MGMT-ACL-DROP connection-state=new dst-port=22,WINBOX_PORT protocol=tcp src-address-list=!MGMT-TRUSTED
@@ -43,7 +41,7 @@
 /ip firewall nat add action=src-nat chain=srcnat comment=MPTM-PROBE-NAT-L2TPV3-IP dst-address=8.8.8.8 out-interface=ether1 protocol=icmp src-address=10.250.0.53 to-addresses=198.51.100.20
 /ip firewall nat add action=src-nat chain=srcnat comment=MPTM-PROBE-NAT-SSTP dst-address=8.8.8.8 out-interface=ether1 protocol=icmp src-address=10.250.0.45 to-addresses=198.51.100.20
 /ip firewall nat add action=dst-nat chain=dstnat comment=MPTM-HAPROXY-HTTPS dst-address=198.51.100.20 dst-port=443 in-interface=ether1 protocol=tcp to-addresses=172.30.100.2 to-ports=8443
-/ip ipsec identity add peer=mptm-ipsec secret=REDACTED
+/ip ipsec identity add peer=mptm-ipsec
 /ip ipsec policy add dst-address=10.250.0.33/32 peer=mptm-ipsec proposal=mptm-ipsec src-address=10.250.0.34/32 tunnel=yes
 /ip route add gateway=198.51.100.1
 /ip route add check-gateway=ping comment=MPTM-RETURN-SSTP disabled=no distance=10 dst-address=192.168.176.0/24 gateway=10.250.0.45

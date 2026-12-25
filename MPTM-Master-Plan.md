@@ -1,6 +1,8 @@
+> **Historical (2026-12-26):** describes the removed V4.1 design. Current design: [README](./README.md).
+
 <div dir="rtl" align="right">
 
-> **طرح جامع به‌روزشده بر مبنای وضعیت اجرایی.** قواعد و محدوده اولیه حفظ شده‌اند. وضعیت‌های واقعی در [معماری فارسی](docs/fa/DEPLOYMENT.md)، [پذیرش و ۳۳ معیار](docs/fa/ACCEPTANCE.md) و [Release](releases/v4.1.0/README.fa.md) ثبت شده‌اند. انتشار runtime دیتابیس به GitHub با تصمیم مالک حذف شد. این سند مجوز تغییر روتر سالم نیست. [English](docs/en/MASTER-PLAN.md).
+> **طرح جامع به‌روزشده بر مبنای وضعیت اجرایی.** قواعد و محدوده اولیه حفظ شده‌اند. وضعیت‌های واقعی در [معماری فارسی](docs/fa/DEPLOYMENT.md)، [پذیرش و ۳۳ معیار](docs/fa/ACCEPTANCE.md) و [Release](https://github.com/Majid-Mahzarnia/MPTM/blob/v4.1.0/releases/v4.1.0/README.fa.md) ثبت شده‌اند. انتشار runtime دیتابیس به GitHub با تصمیم مالک حذف شد. این سند مجوز تغییر روتر سالم نیست. [English](docs/en/MASTER-PLAN.md).
 
 # Multi-Protocol Tunnel Manager (MPTM)
 

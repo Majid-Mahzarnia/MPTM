@@ -1,3 +1,5 @@
+> **Historical (2026-12-26):** describes the removed V4.1 design. Current design: [README](../README.md).
+
 <div dir="ltr" align="left">
 
 [فارسی / Persian](fa/RUNBOOK.md)
@@ -9,7 +11,7 @@ Work from independent direct router management or console. RouterOS identity gua
 
 ## Install / restore
 - This is the control-plane component over compatible preconfigured MPTM baseline. For a fresh router, first recreate the physical topology, private addressing, WAN gateways, tunnel auth, exact route comments, routing tables, OSPF templates, probe rules, token loopbacks and Safe-Static scripts in an isolated lab from [inventory](implementation-inventory.md). Do not use any archived command blindly.
-- Download [ZIP](../releases/v4.1.0/MPTM-V41-ACCEPTED-CONTROL-PLANE.zip) and [hash](../releases/v4.1.0/MPTM-V41-ACCEPTED-CONTROL-PLANE.zip.sha256); extract and verify SHA256. Use original V4 STAGE on both only if not already staged, protected static valid, original workers/schedulers stopped. Then IR V4.1 STAGE, which checks 16 actual observations before modifying only IR Master script; require PASS. Apply exact IR Startup Gate CLI; UN remains V4.
+- Download [ZIP](https://github.com/Majid-Mahzarnia/MPTM/blob/v4.1.0/releases/v4.1.0/MPTM-V41-ACCEPTED-CONTROL-PLANE.zip) and [hash](https://github.com/Majid-Mahzarnia/MPTM/blob/v4.1.0/releases/v4.1.0/MPTM-V41-ACCEPTED-CONTROL-PLANE.zip.sha256); extract and verify SHA256. Use original V4 STAGE on both only if not already staged, protected static valid, original workers/schedulers stopped. Then IR V4.1 STAGE, which checks 16 actual observations before modifying only IR Master script; require PASS. Apply exact IR Startup Gate CLI; UN remains V4.
 - Activate via V4 ACTIVATE UN first then IR. Eight-minute timed rollback guards both. Wait for fresh matched ACK and active routes, Agent actual external egress, domestic HTTPS, MCP if configured. Cancel rollback on **both** before deadlines only after the evidence passes; confirm X and unchanged run counts. Expired timer may already have reverted to static; never assume X alone means active.
 - For future authorized reboot, reboot one router and verify fresh matching ACK/routes and application flow before rebooting the other. IR waits at least 60 seconds before worker launch; do not interrupt while Watchdog blackholes are present in this interval.
 
