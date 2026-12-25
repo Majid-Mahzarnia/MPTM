@@ -59,7 +59,7 @@ dc66aac477781c6b341f151c4c9e90b8ee3319b58428865fa9fe2931184df372  tests/MODEL-RE
 6e21ba50e7e57f67910c838a8ba9596f4953c2773ce81d6aca830e4cbbd8ebb4  config/as-built/MPTM-IR.sanitized.rsc
 84a19321307c9cbd27616323bb5f73a225743bc3fe9ef291c2e980e429638bb9  config/as-built/MPTM-UN.sanitized.rsc
 33e4aac2feb97e285167611a14b479849d84f55e35e2a3d71f32681f0e5862bd  docs/fa/INCIDENT-2026-12-25.md
-0e3c3a6a7583f594cde5708073e8613dd36c7bd084d7aa1e81d745cc4047217f  docs/live-state-2026-12-25.md
+40e9982f09a3510efd99fc6000db6052834784662bf042630e71a752e569a68c  docs/live-state-2026-12-25.md
 71109bf0cb04ad9a5f3e287d416e20fd535ec87c32a38c2df6e471bf53840fc5  docs/security/INCIDENT-2026-12-25.md
 8356df363a19b017be895b74ce3e5dec4ccac1b6e02cfaff24efd432ccb2df2b  config/as-built/MPTM-IR.ipsec-guard.rsc
 17c106005242ded573574120485ca554b2977317f654d1a9e94d8be37e16bc4f  config/as-built/MPTM-UN.ipsec-guard.rsc

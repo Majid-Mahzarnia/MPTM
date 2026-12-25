@@ -12,6 +12,7 @@ This records what the routers actually ran. It overrides older as-built statemen
 | Protected route | **Since 12-26: static, IPsec active** (distance 5), SSTP standby (10). One-way guard returns to SSTP. |
 | Tunnel health | Intermittent. Loss reached 100% for a short period on 12-25 while the plain public path between the routers was also losing 95%. |
 | 15-min ping test, 12-25 | IPsec 0% loss, 244 ms avg. SSTP 2%, 502 ms. UDP lanes (VXLAN, L2TPv2, L2TPv3-UDP) about 20% loss. Underlay 4%, 244 ms. |
+| MAC-Telnet and MAC-WinBox | Since 12-26: LAN only on IR, disabled on UN. |
 | IR database updater | Scheduler enabled, 6 h. |
 | OpenVPN, PPTP | Not in use. |
 
