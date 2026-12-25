@@ -21,31 +21,23 @@
 /ip ipsec profile add dh-group=modp2048 dpd-interval=10s dpd-maximum-failures=3 enc-algorithm=aes-128 hash-algorithm=sha256 lifetime=8h name=mptm-ipsec
 /ip ipsec peer add address=198.51.100.20/32 exchange-mode=ike2 local-address=192.0.2.10 name=mptm-ipsec passive=yes profile=mptm-ipsec
 /ip ipsec proposal add auth-algorithms="" enc-algorithms=aes-128-gcm name=mptm-ipsec pfs-group=modp2048
-/interface vxlan add disabled=yes local-address=192.0.2.10 mac-address=00:00:00:00:00:00 mtu=1450 name=mptm-vxlan port=4789 vni=104 vrf=main vteps-ip-version=ipv4
 /ppp profile add change-tcp-mss=yes local-address=10.250.0.21 name=mptm-l2tpv2 only-one=yes remote-address=10.250.0.22 use-compression=no use-encryption=no use-ipv6=no use-mpls=no
-/ppp profile add change-tcp-mss=yes local-address=10.250.0.25 name=mptm-l2tpv3 only-one=yes remote-address=10.250.0.26 use-compression=no use-encryption=no use-ipv6=no use-mpls=no
 /ppp profile add change-tcp-mss=yes local-address=10.250.0.53 name=mptm-l2tpv3-ip only-one=yes remote-address=10.250.0.54 use-compression=no use-encryption=no use-ipv6=no use-mpls=no
 /ppp profile add change-tcp-mss=yes local-address=10.250.0.45 name=mptm-sstp only-one=yes remote-address=10.250.0.46 use-compression=no use-encryption=no use-ipv6=no use-mpls=no
-/ppp profile add change-tcp-mss=yes local-address=10.250.0.37 name=mptm-ovpn-udp only-one=yes remote-address=10.250.0.38 use-compression=no use-encryption=no use-ipv6=no use-mpls=no
 /ppp profile add change-tcp-mss=yes local-address=10.250.0.41 name=mptm-ovpn-tcp only-one=yes remote-address=10.250.0.42 use-compression=no use-encryption=no use-ipv6=no use-mpls=no
 /routing table add fib name=FOREIGN
 /routing table add fib name=MPTM-PROBE-GRE
 /routing table add fib name=MPTM-PROBE-IPSEC
-/routing table add fib name=MPTM-PROBE-L2TPV2
 /routing table add fib name=MPTM-PROBE-L2TPV3-IP
-/routing table add fib name=MPTM-PROBE-L2TPV3-UDP
 /routing table add fib name=MPTM-PROBE-SSTP
-/routing table add fib name=MPTM-PROBE-VXLAN
 /ipv6 settings set accept-redirects=no accept-router-advertisements=no disable-ipv6=yes forward=no
 /interface l2tp-server server set authentication=mschap2 default-profile=mptm-l2tpv2 enabled=yes l2tpv3-circuit-id=MPTM-V3 max-sessions=3
 /interface list member add interface=ether2 list=MPTM-MGMT-LAN
 /interface ovpn-server server set auth=sha256 certificate=mptm-ovpn-server cipher=aes128-cbc default-profile=mptm-ovpn-tcp keepalive-timeout=30 max-mtu=1450 netmask=30 port=8443 tls-version=only-1.2
 /interface sstp-server server set authentication=mschap2 certificate=mptm-sstp-server default-profile=mptm-sstp enabled=yes keepalive-timeout=5 max-mru=1450 max-mtu=1450 pfs=yes tls-version=only-1.2
-/interface vxlan vteps add interface=mptm-vxlan port=4789 remote-ip=198.51.100.20
 /ip address add address=192.0.2.10/24 interface=ether1 network=192.0.2.0
 /ip address add address=192.168.176.254/24 interface=ether2 network=192.168.176.0
 /ip address add address=10.250.0.5/30 comment=MPTM-GRE interface=mptm-gre network=10.250.0.4
-/ip address add address=10.250.0.13/30 comment=MPTM-VXLAN interface=mptm-vxlan network=10.250.0.12
 /ip address add address=10.250.0.33 comment=MPTM-IPSEC interface=mptm-ipsec-loopback network=10.250.0.33
 /ip address add address=10.250.0.61/30 comment=MPTM-IPSEC-GRE interface=mptm-ipsec-gre network=10.250.0.60
 /ip dns set allow-remote-requests=yes cache-size=4096KiB query-total-timeout=8s servers=1.1.1.1,1.0.0.1
@@ -77,11 +69,8 @@
 /ip firewall filter add action=drop chain=input comment=MPTM-IPSEC-GRE-IN-PROTECT dst-address=10.250.0.33 ipsec-policy=in,none protocol=gre src-address=10.250.0.34
 /ip firewall filter add action=drop chain=output comment=MPTM-PROBE-NO-LEAK-GRE dst-address=8.8.8.8 out-interface=ether1 src-address=10.250.0.5
 /ip firewall filter add action=drop chain=output comment=MPTM-PROBE-NO-LEAK-IPSEC dst-address=8.8.8.8 out-interface=ether1 src-address=10.250.0.61
-/ip firewall filter add action=drop chain=output comment=MPTM-PROBE-NO-LEAK-L2TPV2 dst-address=8.8.8.8 out-interface=ether1 src-address=10.250.0.21
 /ip firewall filter add action=drop chain=output comment=MPTM-PROBE-NO-LEAK-L2TPV3-IP dst-address=8.8.8.8 out-interface=ether1 src-address=10.250.0.53
-/ip firewall filter add action=drop chain=output comment=MPTM-PROBE-NO-LEAK-L2TPV3-UDP dst-address=8.8.8.8 out-interface=ether1 src-address=10.250.0.25
 /ip firewall filter add action=drop chain=output comment=MPTM-PROBE-NO-LEAK-SSTP dst-address=8.8.8.8 out-interface=ether1 src-address=10.250.0.45
-/ip firewall filter add action=drop chain=output comment=MPTM-PROBE-NO-LEAK-VXLAN dst-address=8.8.8.8 out-interface=ether1 src-address=10.250.0.13
 /ip firewall filter add action=drop chain=forward comment=MPTM-KILLSWITCH-FORCED disabled=yes dst-address-list=MPTM-FORCE-TUNNEL out-interface=ether1 src-address=192.168.176.0/24
 /ip firewall filter add action=jump chain=forward comment=MPTM-KILLSWITCH-FORWARD disabled=yes dst-address-list="" jump-target=MPTM-WAN-GUARD out-interface=ether1 src-address=192.168.176.0/24
 /ip firewall filter add action=drop chain=output comment=MPTM-KILLSWITCH-OUTPUT disabled=yes dst-address-list=!MPTM-DIRECT-ALLOWED out-interface=ether1 src-address=192.168.176.254
@@ -161,33 +150,21 @@
 /ip route add check-gateway=ping comment=MPTM-FOREIGN-SSTP disabled=no distance=10 dst-address=0.0.0.0/0 gateway=10.250.0.46@main routing-table=FOREIGN
 /ip route add check-gateway=ping comment=MPTM-FOREIGN-L2TPV3-IP disabled=no distance=40 dst-address=0.0.0.0/0 gateway=10.250.0.54@main routing-table=FOREIGN
 /ip route add check-gateway=ping comment=MPTM-FOREIGN-GRE disabled=no distance=30 dst-address=0.0.0.0/0 gateway=10.250.0.6@main routing-table=FOREIGN
-/ip route add check-gateway=ping comment=MPTM-FOREIGN-L2TPV2 disabled=yes distance=40 dst-address=0.0.0.0/0 gateway=10.250.0.22@main routing-table=FOREIGN
-/ip route add check-gateway=ping comment=MPTM-FOREIGN-L2TPV3-UDP disabled=yes distance=50 dst-address=0.0.0.0/0 gateway=10.250.0.26@main routing-table=FOREIGN
-/ip route add check-gateway=ping comment=MPTM-FOREIGN-VXLAN disabled=yes distance=60 dst-address=0.0.0.0/0 gateway=10.250.0.14@main routing-table=FOREIGN
 /ip route add check-gateway=ping comment=MPTM-FOREIGN-IPSEC disabled=no distance=5 dst-address=0.0.0.0/0 gateway=10.250.0.62@main routing-table=FOREIGN
 /ip route add blackhole comment=MPTM-TUNNEL-NET-KILLSWITCH distance=254 dst-address=10.250.0.0/24 routing-table=main
 /ip route add blackhole comment=MPTM-PROBE-KILLSWITCH-GRE distance=254 dst-address=0.0.0.0/0 routing-table=MPTM-PROBE-GRE
 /ip route add comment=MPTM-PROBE-DEFAULT-GRE distance=1 dst-address=0.0.0.0/0 gateway=10.250.0.6@main routing-table=MPTM-PROBE-GRE scope=30 target-scope=10
 /ip route add blackhole comment=MPTM-PROBE-KILLSWITCH-IPSEC distance=254 dst-address=0.0.0.0/0 routing-table=MPTM-PROBE-IPSEC
 /ip route add comment=MPTM-PROBE-DEFAULT-IPSEC distance=1 dst-address=0.0.0.0/0 gateway=10.250.0.62@main routing-table=MPTM-PROBE-IPSEC scope=30 target-scope=10
-/ip route add blackhole comment=MPTM-PROBE-KILLSWITCH-L2TPV2 distance=254 dst-address=0.0.0.0/0 routing-table=MPTM-PROBE-L2TPV2
-/ip route add comment=MPTM-PROBE-DEFAULT-L2TPV2 distance=1 dst-address=0.0.0.0/0 gateway=10.250.0.22@main routing-table=MPTM-PROBE-L2TPV2 scope=30 target-scope=10
 /ip route add blackhole comment=MPTM-PROBE-KILLSWITCH-L2TPV3-IP distance=254 dst-address=0.0.0.0/0 routing-table=MPTM-PROBE-L2TPV3-IP
 /ip route add comment=MPTM-PROBE-DEFAULT-L2TPV3-IP distance=1 dst-address=0.0.0.0/0 gateway=10.250.0.54@main routing-table=MPTM-PROBE-L2TPV3-IP scope=30 target-scope=10
-/ip route add blackhole comment=MPTM-PROBE-KILLSWITCH-L2TPV3-UDP distance=254 dst-address=0.0.0.0/0 routing-table=MPTM-PROBE-L2TPV3-UDP
-/ip route add comment=MPTM-PROBE-DEFAULT-L2TPV3-UDP distance=1 dst-address=0.0.0.0/0 gateway=10.250.0.26@main routing-table=MPTM-PROBE-L2TPV3-UDP scope=30 target-scope=10
 /ip route add blackhole comment=MPTM-PROBE-KILLSWITCH-SSTP distance=254 dst-address=0.0.0.0/0 routing-table=MPTM-PROBE-SSTP
 /ip route add comment=MPTM-PROBE-DEFAULT-SSTP distance=1 dst-address=0.0.0.0/0 gateway=10.250.0.46@main routing-table=MPTM-PROBE-SSTP scope=30 target-scope=10
-/ip route add blackhole comment=MPTM-PROBE-KILLSWITCH-VXLAN distance=254 dst-address=0.0.0.0/0 routing-table=MPTM-PROBE-VXLAN
-/ip route add comment=MPTM-PROBE-DEFAULT-VXLAN distance=1 dst-address=0.0.0.0/0 gateway=10.250.0.14@main routing-table=MPTM-PROBE-VXLAN scope=30 target-scope=10
 /ip route add blackhole comment=MPTM-HAPROXY-KILLSWITCH disabled=no distance=254 dst-address=172.30.100.0/24
 /ip route add check-gateway=ping comment=MPTM-HAPROXY-RETURN-SSTP disabled=no distance=10 dst-address=172.30.100.0/24 gateway=10.250.0.46
 /ip route add check-gateway=ping comment=MPTM-HAPROXY-RETURN-IPSEC disabled=no distance=5 dst-address=172.30.100.0/24 gateway=10.250.0.62
 /ip route add check-gateway=ping comment=MPTM-HAPROXY-RETURN-L2TPV3-IP disabled=no distance=40 dst-address=172.30.100.0/24 gateway=10.250.0.54
 /ip route add check-gateway=ping comment=MPTM-HAPROXY-RETURN-GRE disabled=no distance=30 dst-address=172.30.100.0/24 gateway=10.250.0.6
-/ip route add check-gateway=ping comment=MPTM-HAPROXY-RETURN-L2TPV2 disabled=yes distance=40 dst-address=172.30.100.0/24 gateway=10.250.0.22
-/ip route add check-gateway=ping comment=MPTM-HAPROXY-RETURN-L2TPV3-UDP disabled=yes distance=50 dst-address=172.30.100.0/24 gateway=10.250.0.26
-/ip route add check-gateway=ping comment=MPTM-HAPROXY-RETURN-VXLAN disabled=yes distance=60 dst-address=172.30.100.0/24 gateway=10.250.0.14
 /ip route add comment=MPTM-IPSEC-ENDPOINT-ROUTE distance=1 dst-address=10.250.0.34/32 gateway=192.0.2.1 routing-table=main
 /ip service set telnet disabled=yes
 /ip service set ftp disabled=yes
@@ -196,18 +173,13 @@
 /ip service set winbox port=WINBOX_PORT
 /ip service set api-ssl disabled=yes
 /ipv6 nd set [ find default=yes ] disabled=yes
-/ppp secret add caller-id=198.51.100.20 name=mptm-un password=REDACTED profile=mptm-l2tpv2 service=l2tp
-/ppp secret add caller-id=198.51.100.20 name=mptm-un-v3 password=REDACTED profile=mptm-l2tpv3 service=l2tp
 /ppp secret add caller-id=198.51.100.20 name=mptm-un-v3-ip password=REDACTED profile=mptm-l2tpv3-ip service=l2tp
 /ppp secret add caller-id=198.51.100.20 name=mptm-un-sstp password=REDACTED profile=mptm-sstp service=sstp
 /routing rule add action=lookup-only-in-table comment=MPTM-TEMP-TEST dst-address=8.8.8.8/32 src-address=192.168.176.254/32 table=FOREIGN
 /routing rule add action=lookup-only-in-table comment=MPTM-PROBE-RULE-GRE dst-address=8.8.8.8/32 src-address=10.250.0.5/32 table=MPTM-PROBE-GRE
 /routing rule add action=lookup-only-in-table comment=MPTM-PROBE-RULE-IPSEC dst-address=8.8.8.8/32 src-address=10.250.0.61/32 table=MPTM-PROBE-IPSEC
-/routing rule add action=lookup-only-in-table comment=MPTM-PROBE-RULE-L2TPV2 dst-address=8.8.8.8/32 src-address=10.250.0.21/32 table=MPTM-PROBE-L2TPV2
 /routing rule add action=lookup-only-in-table comment=MPTM-PROBE-RULE-L2TPV3-IP dst-address=8.8.8.8/32 src-address=10.250.0.53/32 table=MPTM-PROBE-L2TPV3-IP
-/routing rule add action=lookup-only-in-table comment=MPTM-PROBE-RULE-L2TPV3-UDP dst-address=8.8.8.8/32 src-address=10.250.0.25/32 table=MPTM-PROBE-L2TPV3-UDP
 /routing rule add action=lookup-only-in-table comment=MPTM-PROBE-RULE-SSTP dst-address=8.8.8.8/32 src-address=10.250.0.45/32 table=MPTM-PROBE-SSTP
-/routing rule add action=lookup-only-in-table comment=MPTM-PROBE-RULE-VXLAN dst-address=8.8.8.8/32 src-address=10.250.0.13/32 table=MPTM-PROBE-VXLAN
 /routing rule add action=lookup-only-in-table comment=MPTM-DNS-DIRECT-217.218.127.127 disabled=no dst-address=217.218.127.127/32 table=main
 /routing rule add action=lookup-only-in-table comment=MPTM-DNS-DIRECT-217.218.155.155 disabled=no dst-address=217.218.155.155/32 table=main
 /routing rule add action=lookup-only-in-table comment=MPTM-DNS-TUNNEL-1.1.1.1 disabled=no dst-address=1.1.1.1/32 table=FOREIGN
@@ -307,15 +279,9 @@
 /tool netwatch add disabled=no host=10.250.0.46 interval=5s name=MPTM-HEALTH-SSTP packet-count=5 packet-interval=200ms src-address=10.250.0.45 start-delay=0ms startup-delay=10s thr-avg=250ms thr-jitter=500ms thr-loss-percent=20% thr-max=1s thr-stdev=500ms timeout=2s type=icmp
 /tool netwatch add disabled=no host=10.250.0.54 interval=5s name=MPTM-HEALTH-L2TPV3-IP packet-count=5 packet-interval=200ms src-address=10.250.0.53 start-delay=0ms startup-delay=10s thr-avg=250ms thr-jitter=500ms thr-loss-percent=20% thr-max=1s thr-stdev=500ms timeout=2s type=icmp
 /tool netwatch add disabled=no host=10.250.0.6 interval=5s name=MPTM-HEALTH-GRE packet-count=5 packet-interval=200ms src-address=10.250.0.5 start-delay=0ms startup-delay=10s thr-avg=250ms thr-jitter=500ms thr-loss-percent=20% thr-max=1s thr-stdev=500ms timeout=2s type=icmp
-/tool netwatch add disabled=yes host=10.250.0.22 interval=5s name=MPTM-HEALTH-L2TPV2 packet-count=5 packet-interval=200ms src-address=10.250.0.21 start-delay=0ms startup-delay=10s thr-avg=250ms thr-jitter=500ms thr-loss-percent=20% thr-max=1s thr-stdev=500ms timeout=2s type=icmp
-/tool netwatch add disabled=yes host=10.250.0.26 interval=5s name=MPTM-HEALTH-L2TPV3-UDP packet-count=5 packet-interval=200ms src-address=10.250.0.25 start-delay=0ms startup-delay=10s thr-avg=250ms thr-jitter=500ms thr-loss-percent=20% thr-max=1s thr-stdev=500ms timeout=2s type=icmp
-/tool netwatch add disabled=yes host=10.250.0.14 interval=5s name=MPTM-HEALTH-VXLAN packet-count=5 packet-interval=200ms src-address=10.250.0.13 start-delay=0ms startup-delay=10s thr-avg=250ms thr-jitter=500ms thr-loss-percent=20% thr-max=1s thr-stdev=500ms timeout=2s type=icmp
 /tool netwatch add disabled=no host=8.8.8.8 interval=5s name=MPTM-INTERNET-ACTIVE packet-count=5 packet-interval=200ms src-address=192.168.176.254 start-delay=0ms startup-delay=10s thr-avg=300ms thr-jitter=500ms thr-loss-percent=20% thr-max=1s thr-stdev=500ms timeout=2s type=icmp
 /tool netwatch add disabled=no host=10.250.0.62 interval=5s name=MPTM-HEALTH-IPSEC packet-count=5 packet-interval=200ms src-address=10.250.0.61 start-delay=0ms startup-delay=10s thr-avg=250ms thr-jitter=500ms thr-loss-percent=20% thr-max=1s thr-stdev=500ms timeout=2s type=icmp
 /tool netwatch add disabled=no host=8.8.8.8 interval=15s name=MPTM-INTERNET-GRE packet-count=3 packet-interval=200ms src-address=10.250.0.5 start-delay=0ms startup-delay=15s thr-avg=300ms thr-jitter=500ms thr-loss-percent=34% thr-max=1s thr-stdev=500ms timeout=2s type=icmp
 /tool netwatch add disabled=no host=8.8.8.8 interval=15s name=MPTM-INTERNET-IPSEC packet-count=3 packet-interval=200ms src-address=10.250.0.61 start-delay=0ms startup-delay=15s thr-avg=300ms thr-jitter=500ms thr-loss-percent=34% thr-max=1s thr-stdev=500ms timeout=2s type=icmp
-/tool netwatch add disabled=yes host=8.8.8.8 interval=15s name=MPTM-INTERNET-L2TPV2 packet-count=3 packet-interval=200ms src-address=10.250.0.21 start-delay=0ms startup-delay=15s thr-avg=300ms thr-jitter=500ms thr-loss-percent=34% thr-max=1s thr-stdev=500ms timeout=2s type=icmp
 /tool netwatch add disabled=no host=8.8.8.8 interval=15s name=MPTM-INTERNET-L2TPV3-IP packet-count=3 packet-interval=200ms src-address=10.250.0.53 start-delay=0ms startup-delay=15s thr-avg=300ms thr-jitter=500ms thr-loss-percent=34% thr-max=1s thr-stdev=500ms timeout=2s type=icmp
-/tool netwatch add disabled=yes host=8.8.8.8 interval=15s name=MPTM-INTERNET-L2TPV3-UDP packet-count=3 packet-interval=200ms src-address=10.250.0.25 start-delay=0ms startup-delay=15s thr-avg=300ms thr-jitter=500ms thr-loss-percent=34% thr-max=1s thr-stdev=500ms timeout=2s type=icmp
 /tool netwatch add disabled=no host=8.8.8.8 interval=15s name=MPTM-INTERNET-SSTP packet-count=3 packet-interval=200ms src-address=10.250.0.45 start-delay=0ms startup-delay=15s thr-avg=300ms thr-jitter=500ms thr-loss-percent=34% thr-max=1s thr-stdev=500ms timeout=2s type=icmp
-/tool netwatch add disabled=yes host=8.8.8.8 interval=15s name=MPTM-INTERNET-VXLAN packet-count=3 packet-interval=200ms src-address=10.250.0.13 start-delay=0ms startup-delay=15s thr-avg=300ms thr-jitter=500ms thr-loss-percent=34% thr-max=1s thr-stdev=500ms timeout=2s type=icmp
