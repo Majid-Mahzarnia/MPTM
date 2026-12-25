@@ -1,6 +1,10 @@
 <div dir="rtl" align="right">
 
 # MPTM | مدیر چندپروتکلی تونل
+
+> [!WARNING]
+> **۲۵ دسامبر:** رخداد امنیتی و سخت‌سازی؛ و تعویض خودکار V4.1 روی روترهای فعلی **خاموش** است. [گزارش رخداد](docs/fa/INCIDENT-2026-12-25.md) · [وضعیت زنده](docs/live-state-2026-12-25.md)
+
 **نسخه v4.1.0 — کنترل‌پلین با Startup Gate ایران و V4 خارج**
 
 هدف: اتصال دو روتر MikroTik با مسیر مستقل و رمزنگاری‌شده برای ترافیک خارجی، تفکیک ایران/خارج، بازیابی خودکار، Kill Switch و انتشار امن HTTPS. آزمون عملی درخواستی Reboot هر دو روتر موفق بود؛ این نسخه کنترل‌پلین روی baseline موجود است، نه نصب خودکار روتر خام. تمام قابلیت‌ها و شکست‌ها با شواهد و محدودیت‌ها ثبت شده‌اند.
@@ -53,6 +57,10 @@
 <a name="english"></a>
 
 # MPTM — Multi-Protocol Tunnel Manager
+
+> [!WARNING]
+> **2026-12-25:** security incident and hardening; V4.1 automatic failover is **disabled** on the current routers. [Incident report](docs/security/INCIDENT-2026-12-25.md) · [Live state](docs/live-state-2026-12-25.md)
+
 **v4.1.0 — IR V4.1 + Startup Gate / UN V4**
 
 Secure RouterOS-native site-to-site routing, domestic/foreign split, encrypted protected egress, coordinated ACK-based selection, automatic recovery and HTTPS publication over the selected lane. The requested sequential reboot tests passed. This is the control-plane component over the existing baseline, not a fully validated clean-router installer.
