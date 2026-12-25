@@ -9,12 +9,30 @@ This records what the routers actually ran. It overrides older as-built statemen
 | Item | State |
 | --- | --- |
 | V4.1 workers and watchdogs | **Disabled on both routers** since 12-24 about 16:05. No automatic failover. |
-| Protected route | **Since 12-26: static, IPsec active** (distance 5), SSTP standby (10). One-way guard returns to SSTP. |
+| Protected route | **Since 12-26: static, IPsec active** (distance 5), SSTP standby (10), GRE third (30, **not encrypted**). One-way guard returns to SSTP. |
+| Stopped lanes | VXLAN, L2TPv2, L2TPv3-UDP disabled (not removed) on 12-26: 10-35% loss in two tests, UDP lanes only. L2TPv3-IP stays up, its routes off. |
+| `.ir` names | Resolved addresses are added to `MPTM-MANUAL-DIRECT` and leave through Iran. |
 | Tunnel health | Intermittent. Loss reached 100% for a short period on 12-25 while the plain public path between the routers was also losing 95%. |
 | 15-min ping test, 12-25 | IPsec 0% loss, 244 ms avg. SSTP 2%, 502 ms. UDP lanes (VXLAN, L2TPv2, L2TPv3-UDP) about 20% loss. Underlay 4%, 244 ms. |
 | MAC-Telnet and MAC-WinBox | Since 12-26: LAN only on IR, disabled on UN. |
 | IR database updater | Scheduler enabled, 6 h. |
 | OpenVPN, PPTP | Not in use. |
+
+## Commands applied on 12-26
+
+```routeros
+# MPTM-IR
+/ip route set [find where comment="MPTM-FOREIGN-GRE" or comment="MPTM-HAPROXY-RETURN-GRE"] disabled=no distance=30
+/interface vxlan disable [find where name="mptm-vxlan"]
+/tool netwatch disable [find where name~"-(VXLAN|L2TPV2|L2TPV3-UDP)$"]
+/ip dns static set [find where comment="MPTM-DNS-IR-ZONE"] address-list=MPTM-MANUAL-DIRECT
+# MPTM-UN
+/ip route set [find where comment="MPTM-RETURN-GRE"] disabled=no distance=30
+/interface l2tp-client disable [find where name="mptm-l2tpv2" or name="mptm-l2tpv3"]
+/interface vxlan disable [find where name="mptm-vxlan"]
+```
+
+A foreign site sharing a CDN address with a `.ir` name also leaves through Iran while that entry lives.
 
 ## Sanitized as-built configuration
 
