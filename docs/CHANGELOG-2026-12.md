@@ -3,6 +3,7 @@
 [فارسی / Persian](fa/CHANGELOG.md)
 
 # Engineering changelog — December 2026
+- Dec 26: V4.1 controller, its OSPF control plane, deployment files, release package and model tests removed.
 - Dec 26: L2TPv3-IP added as fourth lane (not encrypted).
 - Dec 26: GRE added as third lane; lossy VXLAN, L2TPv2 and L2TPv3-UDP disabled; `.ir` addresses routed direct. [Live state](live-state-2026-12-25.md).
 - Dec 26: database updater recovers interrupted transactions (tested); router-side publisher to MPTM-Database added and verified with a real push (token limited to that repository, no expiry).
