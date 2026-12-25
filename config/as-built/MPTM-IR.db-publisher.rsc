@@ -32,7 +32,7 @@
   :local p [:find $tree "\"iran-db.txt\""]
   :if ([:typeof $p]!="num") do={:error "FILE NOT FOUND"}
   :local h [:find $tree "\"sha\":" $p]
-  :local b ([:find $tree "\"" ($h+6)]+1)
+  :local b ($h+7)
   :local sha [:pick $tree $b ($b+40)]
   :local json ("{\"message\":\"data: update from MPTM-IR\",\"branch\":\"main\",\"sha\":\"" . $sha . "\",\"content\":\"" . [:convert $body to=base64] . "\"}")
   /tool fetch url=($api . "/contents/iran-db.txt") http-method=put http-header-field=$hdr http-data=$json check-certificate=yes output=none

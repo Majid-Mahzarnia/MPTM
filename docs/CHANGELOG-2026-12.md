@@ -3,7 +3,7 @@
 [فارسی / Persian](fa/CHANGELOG.md)
 
 # Engineering changelog — December 2026
-- Dec 26: database updater recovers interrupted transactions (tested); router-side publisher to MPTM-Database added, waiting for its token.
+- Dec 26: database updater recovers interrupted transactions (tested); router-side publisher to MPTM-Database added and verified with a real push (token limited to that repository, no expiry).
 - Dec 26: [attack anatomy and CVE mapping](security/ATTACK-ANALYSIS-2026-12-26.md); RouterOS upgrade required.
 - Dec 26: active lane moved from SSTP to IPsec after a 15-minute test, with an automatic return guard. [Live state](live-state-2026-12-25.md).
 - Dec 25: foreign router malware removed, unknown VPN account removed on the home router, management and tunnel ports restricted, unused accounts deleted; V4.1 found disabled; sanitized as-built configuration published. [Incident](security/INCIDENT-2026-12-25.md), [live state](live-state-2026-12-25.md).
