@@ -3,6 +3,7 @@
 [فارسی / Persian](fa/CHANGELOG.md)
 
 # Engineering changelog — December 2026
+- Dec 26: **release v5.0.0** (static four-lane design; V4.1 controller removed).
 - Dec 26: installation and troubleshooting guides, new diagrams, prompts and `env.example` added; as-built refreshed.
 - Dec 26: unused test entries, disabled rules, old database scripts, OpenVPN profile/certificate and old files removed from the routers; DNS leak check passed.
 - Dec 26: VXLAN, L2TPv2, L2TPv3-UDP and OpenVPN leftovers removed from both routers.
