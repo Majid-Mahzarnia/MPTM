@@ -23,6 +23,8 @@
 | --- | --- |
 | [نصب و راه‌اندازی](docs/fa/INSTALL.md) | ترتیب کار |
 | [رفع اشکال](docs/fa/TROUBLESHOOTING.md) | نشانه و راه حل |
+| [بعد از ریبوت](docs/fa/REBOOT.md) · [یوزرها](docs/fa/ACCOUNTS.md) · [محدودیت‌ها](docs/en/LIMITS.md#فارسی) | نگهداری |
+| [پرامپت‌های آماده](docs/PROMPT-LIBRARY.md) | کارهای رایج |
 | [پرامپت‌ها](docs/prompts.md) | درخواست‌های پروژه و پرامپت ادامه‌ی کار |
 | [نمونه‌ی env](env.example/README.md) | مقادیر خصوصی |
 | [گزارش رخداد](docs/fa/INCIDENT-2026-12-25.md) · [تحلیل حمله](docs/fa/ATTACK-ANALYSIS-2026-12-26.md) | امنیت |
@@ -43,7 +45,7 @@ Two MikroTik routers (Iran and abroad) joined by several tunnels, with a domesti
 ![Topology](docs/diagrams/topology-en-2026-12.svg)
 
 - Static routes: IPsec+GRE (5), SSTP (10), GRE (30), L2TPv3-IP (40). **The last two are not encrypted.**
-- `MPTM-IPsec-Guard` returns one way to SSTP when IPsec turns unstable.
+- `MPTM-IPsec-Guard` falls back to SSTP when IPsec turns unstable and returns after 5 healthy minutes.
 - Iranian IP ranges and `.ir` names go direct. If every lane is down, foreign traffic is blackholed, not leaked.
 
 ![Traffic split](docs/diagrams/traffic-en-2026-12.svg)
@@ -54,6 +56,8 @@ Two MikroTik routers (Iran and abroad) joined by several tunnels, with a domesti
 | --- | --- |
 | [Installation](docs/en/INSTALL.md) | step by step |
 | [Troubleshooting](docs/en/TROUBLESHOOTING.md) | symptom and fix |
+| [After a reboot](docs/en/REBOOT.md) · [Accounts](docs/en/ACCOUNTS.md) · [Known limits](docs/en/LIMITS.md) | operation |
+| [Prompt library](docs/PROMPT-LIBRARY.md) | common tasks |
 | [Prompts](docs/prompts.md) | the project's prompts and a prompt to continue with |
 | [env.example](env.example/README.md) | private values |
 | [As-built configuration](config/as-built/) | sanitized router exports |

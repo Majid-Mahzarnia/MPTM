@@ -9,7 +9,7 @@ This records what the routers actually ran. It overrides older as-built statemen
 | Item | State |
 | --- | --- |
 | V4.1 controller | **Removed from both routers and this repository on 12-26** at the owner's request. |
-| Protected route | **Since 12-26: static, IPsec active** (distance 5), SSTP standby (10), GRE third (30), L2TPv3-IP fourth (40); **the last two are not encrypted**. One-way guard returns to SSTP. |
+| Protected route | **Since 12-26: static, IPsec active** (distance 5), SSTP standby (10), GRE third (30), L2TPv3-IP fourth (40); **the last two are not encrypted**. Guard falls back to SSTP and returns after 5 healthy minutes (since 12-26). |
 | Removed lanes | VXLAN, L2TPv2, L2TPv3-UDP (10-35% loss in two tests) and the unused OpenVPN clients removed on 12-26. |
 | `.ir` names | Resolved addresses are added to `MPTM-MANUAL-DIRECT` and leave through Iran. |
 | Tunnel health | Intermittent. Loss reached 100% for a short period on 12-25 while the plain public path between the routers was also losing 95%. |

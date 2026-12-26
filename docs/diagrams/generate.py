@@ -77,8 +77,8 @@ for lang in ("en", "fa"):
         line("M250 120H296"), line("M510 120H556"), line("M770 120H816"),
         text(535, 192, t("check-gateway=ping moves down, and back up again, automatically",
                          "check-gateway=ping خودکار به مسیر پایین‌تر می‌رود و دوباره برمی‌گردد"), 14, rtl=rtl),
-        b(150, 230, 320, 100, ["MPTM-IPsec-Guard", t("every 10 s: more than 3 of 10 pings lost", "هر ۱۰ ثانیه: بیش از ۳ ping از ۱۰ گم شود"), t("sets IPsec distance to 15", "distance مسیر IPsec را ۱۵ می‌کند")], RED),
-        b(600, 230, 320, 100, [t("One way only", "فقط یک‌طرفه"), t("return to IPsec by hand:", "بازگشت به IPsec دستی است:"), "distance=5"], GREY),
+        b(150, 230, 320, 100, ["MPTM-IPsec-Guard", t("after 2 min uptime: over 3 of 10 pings lost", "بعد از ۲ دقیقه: بیش از ۳ ping از ۱۰ گم شود"), t("sets IPsec distance to 15", "distance مسیر IPsec را ۱۵ می‌کند")], RED),
+        b(600, 230, 320, 100, [t("Return to IPsec", "بازگشت به IPsec"), t("after 5 healthy minutes,", "بعد از ۵ دقیقه پایداری،"), t("automatically", "خودکار")], GREY),
         line("M145 160V280H146"), line("M470 280H596"),
     ]
     save(f"failover-{lang}-2026-12.svg", 1070, 360, t("Failover and IPsec guard", "پشتیبان‌گیری و نگهبان IPsec"), body, rtl)

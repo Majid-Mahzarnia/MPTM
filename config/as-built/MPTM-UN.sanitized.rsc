@@ -65,12 +65,32 @@
 /system ntp client set enabled=yes
 /system ntp client servers add address=pool.ntp.org
 /system scheduler add interval=10s name=MPTM-IPsec-Guard on-event="/system script run MPTM-IPsec-Guard" policy=read,write,test start-date=2026-12-26 start-time=00:05:38
-/system script add dont-require-permissions=no name=MPTM-IPsec-Guard owner=ADMIN policy=read,write,test source="\
-    \n:if ([/ip route get [find where comment=\"MPTM-RETURN-IPSEC\"] distance] = 5) do={\
-    \n  :local a [/ping 10.250.0.61 count=10 interval=500ms]\
-    \n  :if (\$a < 7) do={\
-    \n    /ip route set [find where comment=\"MPTM-RETURN-IPSEC\"] distance=15\
-    \n    :log error (\"MPTM-IPSEC-GUARD reverted to SSTP peer=\" . \$a . \"/10\")\
+/system script add dont-require-permissions=no name=MPTM-IPsec-Guard owner=ADMIN policy=read,write,test source="# Falls back to SSTP on loss; returns to IPsec after 5 minutes without trouble.\
+    \n# State is kept in timed address-list entries: globals do not survive between scheduler runs.\
+    \n:if ([/system resource get uptime] > 2m) do={\
+    \n  :local d [/ip route get [find where comment=\"MPTM-RETURN-IPSEC\"] distance]\
+    \n  :if ((\$d = 5) || (\$d = 15)) do={\
+    \n    :local a [/ping 10.250.0.61 count=10 interval=500ms]\
+    \n    :local healthy ((\$a >= 9))\
+    \n    :if ((\$d = 5) || (!\$healthy)) do={\
+    \n      /ip firewall address-list remove [find where list=\"MPTM-GUARD-ARMED\" or list=\"MPTM-GUARD-WAIT\"]\
+    \n    }\
+    \n    :if ((\$d = 5) && ((\$a < 7))) do={\
+    \n      /ip route set [find where comment=\"MPTM-RETURN-IPSEC\"] distance=15\
+    \n      :log error (\"MPTM-IPSEC-GUARD reverted to SSTP peer=\" . \$a . \"/10\")\
+    \n    }\
+    \n    :if ((\$d = 15) && \$healthy) do={\
+    \n      :if ([:len [/ip firewall address-list find where list=\"MPTM-GUARD-ARMED\"]] = 0) do={\
+    \n        /ip firewall address-list add list=MPTM-GUARD-ARMED address=127.0.0.2 timeout=30m\
+    \n        /ip firewall address-list add list=MPTM-GUARD-WAIT address=127.0.0.2 timeout=5m\
+    \n      } else={\
+    \n        :if ([:len [/ip firewall address-list find where list=\"MPTM-GUARD-WAIT\"]] = 0) do={\
+    \n          /ip route set [find where comment=\"MPTM-RETURN-IPSEC\"] distance=5\
+    \n          /ip firewall address-list remove [find where list=\"MPTM-GUARD-ARMED\"]\
+    \n          :log warning \"MPTM-IPSEC-GUARD returned to IPsec after 5m healthy\"\
+    \n        }\
+    \n      }\
+    \n    }\
     \n  }\
     \n}\
     \n"

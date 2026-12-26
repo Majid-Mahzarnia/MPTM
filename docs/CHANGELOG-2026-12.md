@@ -3,6 +3,7 @@
 [فارسی / Persian](fa/CHANGELOG.md)
 
 # Engineering changelog — December 2026
+- Dec 26: **v5.1.0** — fixed IPsec+GRE after reboot (NAT exemption); guard waits 2 minutes after boot and returns after 5 healthy minutes; accounts, reboot, limits and prompt documents.
 - Dec 26: **release v5.0.0** (static four-lane design; V4.1 controller removed).
 - Dec 26: installation and troubleshooting guides, new diagrams, prompts and `env.example` added; as-built refreshed.
 - Dec 26: unused test entries, disabled rules, old database scripts, OpenVPN profile/certificate and old files removed from the routers; DNS leak check passed.

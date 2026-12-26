@@ -42,6 +42,12 @@ The full reference is in [config/as-built](../../config/as-built/). Do not impor
 /ip firewall filter add chain=output protocol=gre src-address=10.250.0.33 dst-address=10.250.0.34 ipsec-policy=out,none action=drop comment=MPTM-IPSEC-GRE-NO-LEAK
 ```
 
+IR must also exempt the inner GRE from NAT, **above** any masquerade rule:
+
+```routeros
+/ip firewall nat add chain=srcnat action=accept protocol=gre src-address=10.250.0.33 dst-address=10.250.0.34 comment=MPTM-IPSEC-GRE-NO-NAT place-before=0
+```
+
 On UN: swap the addresses, omit `passive=yes`, use `.34` and `.62`.
 
 ## 3. Lanes 2 to 4

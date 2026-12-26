@@ -6,7 +6,8 @@ Look before changing anything. Keep one management session open.
 | --- | --- | --- |
 | Cannot reach the router | your public IP against `MGMT-TRUSTED` | add it from the console or an allowed address |
 | Foreign sites down, Iranian sites fine | `/ip route print where routing-table=FOREIGN`; only blackhole active means every lane is down | ping the peer public IP; check `/ip ipsec active-peers`, `/interface print` |
-| Route stays on SSTP, IPsec is healthy | `/log print where message~"IPSEC-GUARD"`; distance is 15 | `/ip route set [find where comment="MPTM-FOREIGN-IPSEC"] distance=5` on IR, and `MPTM-RETURN-IPSEC` on UN |
+| Route stays on SSTP, IPsec is healthy | `/log print where message~"IPSEC-GUARD"`; distance is 15. It returns by itself after 5 healthy minutes | `/ip route set [find where comment="MPTM-FOREIGN-IPSEC"] distance=5` on IR, and `MPTM-RETURN-IPSEC` on UN |
+| IPsec+GRE down after a reboot, IKE established | IR `/ip firewall connection print where protocol=gre` shows a source-NATed inner GRE entry | see [REBOOT](REBOOT.md) |
 | All lanes lossy at once | ping the peer **public** IP; if it loses too, the path between providers is at fault | wait or contact the provider |
 | One side up, other side down | compare the route distances on both routers | set both to the same lane |
 | UDP tunnels lose 10-35% | seen with VXLAN, L2TPv2, L2TPv3-UDP | do not use them on this path |
