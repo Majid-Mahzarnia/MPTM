@@ -19,3 +19,18 @@ Look before changing anything. Keep one management session open.
 | `/import` prints `interrupted` | the script stopped part-way | check which lines took effect, then run the rest one by one |
 | `/ping routing-table=` is rejected | not supported | ping with `src-address=` and a routing rule |
 | Suspect compromise | unknown users, schedulers, scripts, netwatch, DNS servers, containers | see the [incident report](../security/INCIDENT-2026-12-25.md) |
+
+## During installation
+
+| Symptom | Fix |
+| --- | --- |
+| `Import 00-settings.rsc first` | import the settings file on this router, in the same user session |
+| `Settings still hold example values` | edit your copy of the settings file |
+| `/import` stops with `line N column M` | open that line; run the remaining commands one by one. Do not import the whole file again |
+| `already have such entry` | that line already ran; skip it |
+| Locked out after step 1 | wait 10 minutes (rollback disables the rule), then check `MptmAdminIp` |
+| `Upload mptm-sstp-ca.crt first` | copy the CA file from IR to UN |
+| SSTP does not connect | certificate name must equal the IR public IP; clocks correct on both routers |
+| `ssl: no trusted CA certificate` | import `cacert.pem` |
+| `Lane 1 is not active yet` | `/ip ipsec active-peers print`; same secret on both; UDP 500/4500 open |
+| Start over | restore the backup taken before installation, or `/system reset-configuration` (console required) |

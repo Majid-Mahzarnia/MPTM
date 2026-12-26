@@ -30,3 +30,10 @@ Exact timestamps and raw exports are not available for every change. See test hi
 - Published version-recorded control-plane bundle with hashes, exact staging/scheduler CLI, rollback, recovery runbook, sanitized configs, architecture, current status, future proposals, English and Persian AI prompts. No router config changed during publication.
 
 </div>
+
+## v5.2.0 (2026-12-26)
+
+- Parameterized installation templates (`deployment/install/`), one settings file for your own addresses.
+- One-prompt AI installation (`docs/AI-INSTALL.md`) and a rewritten manual guide with illustrated WinBox screens.
+- Installation troubleshooting. Both routers rebooted and verified.
+- Not tested: the templates on clean routers.

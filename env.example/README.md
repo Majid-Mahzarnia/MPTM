@@ -12,3 +12,6 @@ so it is never pushed. To keep a local history of it, run `git init` inside `env
 | `trusted-ips.rsc` | management allowlist, imported on both routers |
 
 Passwords, the IPsec secret and the GitHub token do not belong in any file.
+
+For a new installation also copy `deployment/install/00-settings.rsc` here and edit the copy.
+برای نصب تازه فایل `00-settings.rsc` را هم همین‌جا کپی و ویرایش کنید.

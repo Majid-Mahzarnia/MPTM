@@ -21,3 +21,22 @@
 | شک به نفوذ | کاربر، scheduler، script، netwatch، DNS و container ناشناس | [گزارش رخداد](INCIDENT-2026-12-25.md) |
 
 </div>
+
+<div dir="rtl" align="right">
+
+## هنگام نصب
+
+| نشانه | راه حل |
+| --- | --- |
+| `Import 00-settings.rsc first` | فایل تنظیمات را روی همین روتر و با همین کاربر import کنید |
+| `Settings still hold example values` | مقدارهای نمونه را عوض کنید |
+| `/import` با `line N column M` متوقف می‌شود | آن خط را ببینید و بقیه را یکی‌یکی اجرا کنید. کل فایل را دوباره import نکنید |
+| `already have such entry` | آن خط قبلاً اجرا شده است؛ رد شوید |
+| بعد از مرحله‌ی 1 وارد نمی‌شوم | 10 دقیقه صبر کنید تا قانون غیرفعال شود، بعد `MptmAdminIp` را بررسی کنید |
+| `Upload mptm-sstp-ca.crt first` | فایل CA را از IR به UN ببرید |
+| SSTP وصل نمی‌شود | نام گواهی باید IP عمومی IR باشد و ساعت هر دو روتر درست |
+| `ssl: no trusted CA certificate` | فایل `cacert.pem` را import کنید |
+| `Lane 1 is not active yet` | `/ip ipsec active-peers print`؛ secret یکسان و UDP 500/4500 باز |
+| شروع دوباره | پشتیبان پیش از نصب را برگردانید یا `/system reset-configuration` (با کنسول) |
+
+</div>

@@ -6,6 +6,15 @@
 
 [English](#mptm--multi-protocol-tunnel-manager)
 
+## نصب
+
+| روش | شروع |
+| --- | --- |
+| 🤖 **نصب تک‌پرامپتی با AI** (SSH یا راهنمای UI) | [docs/AI-INSTALL.md](docs/AI-INSTALL.md) |
+| 🛠 **نصب دستی، بدون AI** (WinBox و SSH، با تصویر) | [docs/fa/INSTALL.md](docs/fa/INSTALL.md) |
+
+برای IPهای خودتان کافی است [یک فایل تنظیمات](deployment/install/00-settings.rsc) را پر کنید. **قالب‌ها هنوز روی روتر خام آزمایش نشده‌اند.**
+
 ![معماری](docs/diagrams/topology-fa-2026-12.svg)
 
 | اولویت | مسیر | رمزنگاری |
@@ -41,6 +50,15 @@
 # MPTM — Multi-Protocol Tunnel Manager
 
 Two MikroTik routers (Iran and abroad) joined by several tunnels, with a domestic/foreign split and route fallback.
+
+## Install
+
+| Way | Start here |
+| --- | --- |
+| 🤖 **One-prompt installation with AI** (SSH or guided UI) | [docs/AI-INSTALL.md](docs/AI-INSTALL.md) |
+| 🛠 **Manual installation, no AI** (WinBox and SSH, illustrated) | [docs/en/INSTALL.md](docs/en/INSTALL.md) |
+
+For your own IP addresses you only fill in [one settings file](deployment/install/00-settings.rsc). **The templates are not yet tested on clean routers.**
 
 ![Topology](docs/diagrams/topology-en-2026-12.svg)
 
