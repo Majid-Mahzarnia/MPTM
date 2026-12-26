@@ -27,3 +27,5 @@
    Roll back with `/user enable <maintenance>`.
 
 Keep at least one other working admin account before disabling any.
+
+> **take-ownership.rsc is untested.** Only its syntax was checked; it has never been run on a router, and the owner chose to leave it that way. It removes and re-creates scripts (including the token script) and schedulers. Export first, run it only with another working admin account, and verify every script afterwards.
