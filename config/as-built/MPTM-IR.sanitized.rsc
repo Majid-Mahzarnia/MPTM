@@ -48,8 +48,6 @@
 /ip firewall address-list add address=ipmyp.com list=MPTM-MANUAL-DIRECT
 /ip firewall filter add action=accept chain=forward comment=MPTM-AGENT-SSH-DIRECT-ALLOW connection-nat-state=dstnat connection-state=established in-interface=ether2 out-interface=ether1 protocol=tcp src-address=192.168.176.108 src-port=22
 /ip firewall filter add action=accept chain=forward comment=MPTM-AGENT-SSH-ALLOW connection-nat-state=dstnat dst-address=192.168.176.108 dst-port=22 in-interface=ether1 protocol=tcp
-/ip firewall filter add action=accept chain=forward comment=MPTM-ATLAS-SSH-ALLOW connection-nat-state=dstnat dst-address=192.168.176.109 dst-port=22 in-interface=ether1 protocol=tcp
-/ip firewall filter add action=accept chain=forward comment=MPTM-ATLAS-SSH-RETURN-ALLOW connection-mark=MPTM-ATLAS-SSH connection-nat-state=dstnat connection-state=established in-interface=ether2 out-interface=ether1 protocol=tcp src-address=192.168.176.109 src-port=22
 /ip firewall filter add action=accept chain=forward comment=MPTM-SERVER110-RDP-ALLOW connection-nat-state=dstnat dst-address=192.168.176.110 dst-port=3389 in-interface=ether1 protocol=tcp
 /ip firewall filter add action=accept chain=forward comment=MPTM-SERVER110-RDP-RETURN-ALLOW connection-mark=MPTM-SERVER110-RDP connection-nat-state=dstnat connection-state=established in-interface=ether2 out-interface=ether1 protocol=tcp src-address=192.168.176.110 src-port=3389
 /ip firewall filter add action=jump chain=forward comment=MPTM-GUARD-FORWARD jump-target=MPTM-SPLIT-GUARD out-interface=ether1 src-address=192.168.176.0/24
@@ -103,8 +101,6 @@
 /ip firewall filter add action=drop chain=input comment=MPTM-TUN-ACL dst-address=192.0.2.10 in-interface=ether1 protocol=gre src-address=!198.51.100.20
 /ip firewall filter add action=drop chain=input comment=MPTM-TUN-ACL dst-address=192.0.2.10 in-interface=ether1 protocol=ipsec-esp src-address=!198.51.100.20
 /ip firewall filter add action=drop chain=input comment=MPTM-TUN-ACL dst-address=192.0.2.10 in-interface=ether1 protocol=l2tp src-address=!198.51.100.20
-/ip firewall mangle add action=mark-connection chain=prerouting comment=MPTM-ATLAS-SSH-IN connection-state=new dst-address=192.0.2.10 dst-port=FWD_PORT_B in-interface=ether1 new-connection-mark=MPTM-ATLAS-SSH passthrough=yes protocol=tcp
-/ip firewall mangle add action=mark-routing chain=prerouting comment=MPTM-ATLAS-SSH-RETURN connection-mark=MPTM-ATLAS-SSH in-interface=ether2 new-routing-mark=main passthrough=no
 /ip firewall mangle add action=mark-connection chain=prerouting comment=MPTM-SERVER110-RDP-IN connection-state=new dst-address=192.0.2.10 dst-port=FWD_PORT_C in-interface=ether1 new-connection-mark=MPTM-SERVER110-RDP passthrough=yes protocol=tcp
 /ip firewall mangle add action=mark-routing chain=prerouting comment=MPTM-SERVER110-RDP-RETURN connection-mark=MPTM-SERVER110-RDP in-interface=ether2 new-routing-mark=main passthrough=no
 /ip firewall mangle add action=mark-connection chain=prerouting comment=MPTM-AGENT-SSH-IN connection-nat-state="" connection-state=new dst-address=192.0.2.10 dst-port=FWD_PORT_A in-interface=ether1 new-connection-mark=MPTM-AGENT-SSH passthrough=yes protocol=tcp
@@ -125,7 +121,6 @@
 /ip firewall nat add action=src-nat chain=srcnat comment=MPTM-SPLIT-NAT-MANUAL dst-address-list=MPTM-MANUAL-DIRECT out-interface=ether1 src-address=192.168.176.0/24 to-addresses=192.0.2.10
 /ip firewall nat add action=src-nat chain=srcnat comment=MPTM-SPLIT-NAT-DOMESTIC dst-address-list=MPTM-DIRECT-ALLOWED out-interface=ether1 src-address=192.168.176.0/24 to-addresses=192.0.2.10
 /ip firewall nat add action=dst-nat chain=dstnat comment=MPTM-AGENT-SSH dst-address=192.0.2.10 dst-port=FWD_PORT_A in-interface=ether1 protocol=tcp to-addresses=192.168.176.108 to-ports=22
-/ip firewall nat add action=dst-nat chain=dstnat comment=MPTM-ATLAS-SSH dst-address=192.0.2.10 dst-port=FWD_PORT_B in-interface=ether1 protocol=tcp to-addresses=192.168.176.109 to-ports=22
 /ip firewall nat add action=dst-nat chain=dstnat comment=MPTM-SERVER110-RDP dst-address=192.0.2.10 dst-port=FWD_PORT_C in-interface=ether1 protocol=tcp to-addresses=192.168.176.110 to-ports=3389
 /ip firewall nat add action=accept chain=srcnat comment=MPTM-NO-INTERSITE-NAT routing-mark=FOREIGN src-address=192.168.176.0/24
 /ip firewall nat add action=accept chain=srcnat comment=MPTM-IPSEC-GRE-NO-NAT dst-address=10.250.0.34 protocol=gre src-address=10.250.0.33

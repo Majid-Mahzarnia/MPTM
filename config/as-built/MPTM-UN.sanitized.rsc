@@ -41,6 +41,7 @@
 /ip firewall nat add action=src-nat chain=srcnat comment=MPTM-PROBE-NAT-L2TPV3-IP dst-address=8.8.8.8 out-interface=ether1 protocol=icmp src-address=10.250.0.53 to-addresses=198.51.100.20
 /ip firewall nat add action=src-nat chain=srcnat comment=MPTM-PROBE-NAT-SSTP dst-address=8.8.8.8 out-interface=ether1 protocol=icmp src-address=10.250.0.45 to-addresses=198.51.100.20
 /ip firewall nat add action=dst-nat chain=dstnat comment=MPTM-HAPROXY-HTTPS dst-address=198.51.100.20 dst-port=443 in-interface=ether1 protocol=tcp to-addresses=172.30.100.2 to-ports=8443
+/ip firewall nat add action=dst-nat chain=dstnat comment=MPTM-HAPROXY-HTTP dst-address=198.51.100.20 dst-port=80 in-interface=ether1 protocol=tcp to-addresses=172.30.100.2 to-ports=8080
 /ip ipsec identity add peer=mptm-ipsec
 /ip ipsec policy add dst-address=10.250.0.33/32 peer=mptm-ipsec proposal=mptm-ipsec src-address=10.250.0.34/32 tunnel=yes
 /ip route add gateway=198.51.100.1
