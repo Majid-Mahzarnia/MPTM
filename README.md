@@ -32,6 +32,7 @@
 | --- | --- |
 | [نصب و راه‌اندازی](docs/fa/INSTALL.md) | ترتیب کار |
 | [رفع اشکال](docs/fa/TROUBLESHOOTING.md) | نشانه و راه حل |
+| [ورودی وب روی روتر ایران](docs/fa/WEB-INGRESS.md) | HAProxy و انتشار وب |
 | [بعد از ریبوت](docs/fa/REBOOT.md) · [یوزرها](docs/fa/ACCOUNTS.md) · [محدودیت‌ها](docs/en/LIMITS.md#فارسی) | نگهداری |
 | [پرامپت‌های آماده](docs/PROMPT-LIBRARY.md) | کارهای رایج |
 | [پرامپت‌ها](docs/prompts.md) | درخواست‌های پروژه و پرامپت ادامه‌ی کار |
@@ -73,6 +74,7 @@ For your own IP addresses you only fill in [one settings file](deployment/instal
 | Document | Topic |
 | --- | --- |
 | [Installation](docs/en/INSTALL.md) | step by step |
+| [Web ingress on IR](docs/en/WEB-INGRESS.md) | HAProxy, publishing web servers |
 | [Troubleshooting](docs/en/TROUBLESHOOTING.md) | symptom and fix |
 | [After a reboot](docs/en/REBOOT.md) · [Accounts](docs/en/ACCOUNTS.md) · [Known limits](docs/en/LIMITS.md) | operation |
 | [Prompt library](docs/PROMPT-LIBRARY.md) | common tasks |
