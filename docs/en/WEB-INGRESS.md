@@ -7,6 +7,8 @@
 Publishes LAN web servers through the Iran router. Added on 28 December 2026. It does not use the tunnels.
 The HAProxy on the foreign router stays available and uses the same [haproxy.cfg](../../deployment/haproxy.cfg): moving a DNS record at the CDN back to it is enough to use it. Both publish 443 and 80. Unknown names are refused on both.
 
+![Publishing web servers](../diagrams/web-en-2026-12.svg)
+
 ```
 client -> CDN -> <WEB_IP>:443/80 (second public IP on IR) -> dst-nat -> HAProxy container 172.30.101.2:8443/8080 -> <BACKEND_IP>:443/80
 ```

@@ -17,6 +17,8 @@
 
 ![معماری](docs/diagrams/topology-fa-2026-12.svg)
 
+![انتشار وب](docs/diagrams/web-fa-2026-12.svg)
+
 | اولویت | مسیر | رمزنگاری |
 | --- | --- | --- |
 | ۱ (فعال) | IPsec + GRE | دارد |
@@ -62,6 +64,8 @@ Two MikroTik routers (Iran and abroad) joined by several tunnels, with a domesti
 For your own IP addresses you only fill in [one settings file](deployment/install/00-settings.rsc). **The templates are not yet tested on clean routers.**
 
 ![Topology](docs/diagrams/topology-en-2026-12.svg)
+
+![Web publishing](docs/diagrams/web-en-2026-12.svg)
 
 - Static routes: IPsec+GRE (5), SSTP (10), GRE (30), L2TPv3-IP (40). **The last two are not encrypted.**
 - `MPTM-IPsec-Guard` falls back to SSTP when IPsec turns unstable and returns after 5 healthy minutes.
