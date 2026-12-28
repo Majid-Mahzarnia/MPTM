@@ -3,7 +3,7 @@
 [فارسی / Persian](fa/CHANGELOG.md)
 
 # Engineering changelog — December 2026
-- Dec 28: web ingress on the IR router (second public IP, HAProxy container, name-based routing); the foreign HAProxy is unchanged. [Guide](en/WEB-INGRESS.md)
+- Dec 28: web ingress on the IR router (second public IP, HAProxy container, name-based routing); both routers now share one HAProxy file. [Guide](en/WEB-INGRESS.md)
 - Dec 26: **v5.1.0** — fixed IPsec+GRE after reboot (NAT exemption); guard waits 2 minutes after boot and returns after 5 healthy minutes; accounts, reboot, limits and prompt documents.
 - Dec 26: **release v5.0.0** (static four-lane design; V4.1 controller removed).
 - Dec 26: installation and troubleshooting guides, new diagrams, prompts and `env.example` added; as-built refreshed.

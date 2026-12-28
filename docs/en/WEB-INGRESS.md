@@ -5,7 +5,7 @@
 # Web ingress on the IR router (HAProxy)
 
 Publishes LAN web servers through the Iran router. Added on 28 December 2026. It does not use the tunnels.
-The HAProxy on the foreign router is unchanged and stays available: moving a DNS record at the CDN back to it is enough to use it again.
+The HAProxy on the foreign router stays available and uses the same [haproxy.cfg](../../deployment/haproxy.cfg): moving a DNS record at the CDN back to it is enough to use it. Its NAT publishes 443 only. Unknown names are refused on both.
 
 ```
 client -> CDN -> <WEB_IP>:443/80 (second public IP on IR) -> dst-nat -> HAProxy container 172.30.101.2:8443/8080 -> <BACKEND_IP>:443/80
@@ -36,7 +36,7 @@ Replace `<WEB_IP>` and `<BACKEND_IP>`.
 ```
 
 1. When the image is imported, start the container once. It stops with "No such file", and RouterOS has now created `atlas-hap`.
-2. Upload [haproxy-ir.cfg](../../deployment/haproxy-ir.cfg) as `atlas-hap/haproxy.cfg` and start the container again.
+2. Upload [haproxy.cfg](../../deployment/haproxy.cfg) as `atlas-hap/haproxy.cfg` and start the container again.
 3. Test from the router: `/tool fetch url=https://172.30.101.2:8443/ check-certificate=no output=none`
 4. Only then publish it:
 
@@ -46,7 +46,7 @@ Replace `<WEB_IP>` and `<BACKEND_IP>`.
 ```
 
 ## Add another server
-Add a `backend` pair and `use_backend` lines for its names in `haproxy.cfg`, then restart the container. No reboot.
+Add its names and a `backend` pair with `use_backend` lines in `haproxy.cfg`, copy the file to both routers (`atlas-hap/` on IR, `haproxy-config/` on UN) and restart each container. No reboot.
 
 ## Known points
 - Do not create the config folder over SFTP: it gets mode 0700 and HAProxy answers "Permission denied".
