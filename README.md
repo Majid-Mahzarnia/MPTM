@@ -37,6 +37,7 @@
 | [نصب و راه‌اندازی](docs/fa/INSTALL.md) | ترتیب کار |
 | [رفع اشکال](docs/fa/TROUBLESHOOTING.md) | نشانه و راه حل |
 | [ورودی وب روی روتر ایران](docs/fa/WEB-INGRESS.md) | HAProxy و انتشار وب |
+| [OpenVPN برای کاربران](docs/fa/OPENVPN.md) | اتصال کاربران و ساخت حساب |
 | [بعد از ریبوت](docs/fa/REBOOT.md) · [یوزرها](docs/fa/ACCOUNTS.md) · [محدودیت‌ها](docs/en/LIMITS.md#فارسی) | نگهداری |
 | [پرامپت‌های آماده](docs/PROMPT-LIBRARY.md) | کارهای رایج |
 | [پرامپت‌ها](docs/prompts.md) | درخواست‌های پروژه و پرامپت ادامه‌ی کار |

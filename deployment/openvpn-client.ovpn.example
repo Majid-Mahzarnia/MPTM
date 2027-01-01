@@ -1,0 +1,17 @@
+client
+dev tun
+proto udp
+remote 192.0.2.10 1194
+nobind
+persist-tun
+remote-cert-tls server
+auth-user-pass
+auth-nocache
+cipher AES-256-GCM
+data-ciphers AES-256-GCM
+auth SHA256
+redirect-gateway def1
+verb 3
+<ca>
+# paste ovpn-ca.crt (Files on the IR router) here
+</ca>

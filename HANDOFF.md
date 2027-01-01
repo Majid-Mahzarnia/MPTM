@@ -1,4 +1,4 @@
-# MPTM handoff (v5.3.1) | سند تحویل
+# MPTM handoff (v5.4.0) | سند تحویل
 
 For an AI assistant or engineer who continues this project. State as recorded on 2026-12-28; nothing on the routers was
 checked again when this file was written.
@@ -24,6 +24,7 @@ routers. The Iranian IPv4 list is published to [MPTM-Database](https://github.co
 | Install with AI / by hand | `docs/AI-INSTALL.md`, `docs/en/INSTALL.md`, `deployment/install/` (one settings file) |
 | What runs now (sanitized) | `config/as-built/` |
 | Web ingress, reboot, accounts | `docs/en/WEB-INGRESS.md`, `REBOOT.md`, `ACCOUNTS.md` |
+| OpenVPN for users (IR) | `docs/en/OPENVPN.md`, `deployment/install/80-ir-openvpn.rsc` |
 | Problems and fixes | `docs/en/TROUBLESHOOTING.md` |
 | Incidents | `docs/security/` |
 | Ready prompts | `docs/PROMPT-LIBRARY.md` |

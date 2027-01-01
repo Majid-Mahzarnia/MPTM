@@ -3,6 +3,7 @@
 [فارسی / Persian](fa/CHANGELOG.md)
 
 # Engineering changelog — December 2026
+- Jan 1 2027: **v5.4.0** — OpenVPN for users on the IR router (UDP 1194, 1 Mbit/s per user). [Guide](en/OPENVPN.md)
 - Dec 28: **v5.3.0** — web ingress on the IR router (second public IP, HAProxy container, name-based routing); both routers now share one HAProxy file and publish 443 and 80; SSH forwarding to the second server removed. [Guide](en/WEB-INGRESS.md)
 - Dec 26: **v5.1.0** — fixed IPsec+GRE after reboot (NAT exemption); guard waits 2 minutes after boot and returns after 5 healthy minutes; accounts, reboot, limits and prompt documents.
 - Dec 26: **release v5.0.0** (static four-lane design; V4.1 controller removed).
